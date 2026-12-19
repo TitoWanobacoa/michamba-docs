@@ -40,7 +40,7 @@ code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:2px 5px;borde
 <body>
 <div class="header">
   <h1>Documentación Técnica — Mi Chamba</h1>
-  <p>Plataforma de conexión entre clientes y especialistas · Buenos Aires, Argentina</p>
+  <p>Plataforma para contratar servicios de oficio · Buenos Aires, Argentina · Versión actual: diciembre de 2026</p>
 </div>
 
 <div class="tabs-bar">
@@ -65,77 +65,74 @@ code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:2px 5px;borde
 <!-- ===== RF WEB ===== -->
 <div id="rf-web" class="section active">
 <h2>Requisitos funcionales — plataforma web</h2>
-<p class="sub">Funcionalidades que debe implementar la versión web de Mi Chamba, organizadas por módulo y actor.</p>
+<p class="sub">Funcionalidades implementadas en la versión actual de Mi Chamba, organizadas por módulo y actor. La app Android usa esta misma aplicación (ver "RF Android").</p>
 <table>
 <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Actor</th><th>Prioridad</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="5">Autenticación y perfil</td></tr>
-<tr><td><code>RF-W01</code></td><td>Registro de usuario</td><td>Registro como cliente o especialista con nombre, email, contraseña y barrio. Selección de rol obligatoria.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W02</code></td><td>Inicio de sesión</td><td>Autenticación con email y contraseña. Sesión persistente mediante token JWT. Manejo de sesiones inválidas.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W03</code></td><td>Cierre de sesión</td><td>El usuario puede cerrar sesión desde cualquier pantalla. El token se invalida en el servidor.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W04</code></td><td>Edición de perfil básico</td><td>Edición de nombre, teléfono, barrio y contraseña desde el perfil del usuario.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W05</code></td><td>Perfil profesional del especialista</td><td>El especialista puede completar descripción, experiencia, servicios ofrecidos y precio base por hora.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W06</code></td><td>Solicitud de verificación</td><td>El especialista puede subir documentos de identidad y credenciales para solicitar la verificación al administrador.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr class="grp"><td colspan="5">Autenticación y cuenta</td></tr>
+<tr><td><code>RF-W01</code></td><td>Registro de usuario</td><td>Registro como cliente o especialista con nombre, apellido, email, contraseña y barrio. Los datos se validan en el formulario y en el servidor.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W02</code></td><td>Inicio de sesión</td><td>Autenticación con email y contraseña. Token de acceso de 15 minutos y token de refresco; la renovación es automática y el usuario no ve el vencimiento.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W03</code></td><td>Límite de intentos de inicio de sesión</td><td>Después de 5 contraseñas incorrectas en 15 minutos para el mismo email desde la misma red, ese email queda bloqueado 15 minutos. El aviso no revela si el email está registrado.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W04</code></td><td>Cierre de sesión</td><td>El usuario puede cerrar sesión desde cualquier pantalla.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W05</code></td><td>Perfil y foto</td><td>Edición de nombre, teléfono y barrio (el especialista suma su descripción). Foto de perfil con recorte automático de la cara y sin datos de ubicación.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr class="grp"><td colspan="5">Perfil del especialista</td></tr>
+<tr><td><code>RF-W06</code></td><td>Oficios</td><td>El especialista carga sus oficios (sin tope). La primera carga es libre; cada cambio posterior se envía como solicitud y lo aprueba el administrador.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W07</code></td><td>Documentación de verificación</td><td>Subida de DNI, matrícula, certificado u otro documento (PDF, JPG, PNG o WEBP, hasta 5 MB). Los documentos son privados: solo los ven el especialista y el administrador, mediante un enlace firmado que vence a los 10 minutos.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W08</code></td><td>Perfil público del especialista</td><td>Ficha con foto, oficios, descripción, cantidad de trabajos terminados, promedio de reseñas, badge "Documentación verificada" y reseñas recibidas.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
 <tr class="grp"><td colspan="5">Pedidos (cliente)</td></tr>
-<tr><td><code>RF-W07</code></td><td>Publicación de pedido</td><td>El cliente publica un pedido indicando categoría (obligatorio), descripción, costo aproximado y barrio (opcional).</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W08</code></td><td>Ver pedidos propios</td><td>El cliente puede ver su listado de pedidos con estado actual (abierto, en progreso, finalizado, cancelado).</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W09</code></td><td>Detalle de pedido</td><td>Vista detallada de un pedido: descripción, estado, propuestas recibidas y chat asociado (si aplica).</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W10</code></td><td>Historial de pedidos</td><td>Sección con todos los pedidos pasados del cliente (finalizados y cancelados), accesible desde su perfil.</td><td>Cliente</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RF-W11</code></td><td>Cancelar pedido</td><td>El cliente puede cancelar un pedido en estado "abierto". No se puede cancelar si ya hay propuesta aceptada.</td><td>Cliente</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr class="grp"><td colspan="5">Propuestas (cliente)</td></tr>
-<tr><td><code>RF-W12</code></td><td>Ver propuestas recibidas</td><td>El cliente ve todas las propuestas de un pedido con el perfil, precio y descripción del especialista.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W13</code></td><td>Ver perfil del especialista</td><td>Acceso al perfil completo del especialista: experiencia, servicios, rating promedio y reseñas de trabajos anteriores.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W14</code></td><td>Aceptar propuesta</td><td>El cliente acepta una propuesta. El pedido pasa a "en progreso", el chat se habilita y el especialista es notificado.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W15</code></td><td>Rechazar propuesta</td><td>El cliente puede rechazar propuestas individuales. El pedido sigue abierto para otros especialistas.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr class="grp"><td colspan="5">Feed y propuestas (especialista)</td></tr>
-<tr><td><code>RF-W16</code></td><td>Feed de pedidos disponibles</td><td>El especialista ve un feed de pedidos activos filtrables por categoría, barrio y costo aproximado.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W17</code></td><td>Detalle de pedido disponible</td><td>El especialista puede ver el detalle completo de un pedido antes de enviar una propuesta.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W18</code></td><td>Envío de propuesta</td><td>El especialista envía una propuesta a un pedido indicando precio oferta y descripción del trabajo propuesto.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W19</code></td><td>Historial de trabajos</td><td>El especialista puede ver el historial de pedidos en los que participó con resultado de cada propuesta.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr class="grp"><td colspan="5">Comunicación y reseñas</td></tr>
-<tr><td><code>RF-W20</code></td><td>Chat entre cliente y especialista</td><td>Mensajería de texto en tiempo real habilitada automáticamente al aceptar una propuesta.</td><td>Ambos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W21</code></td><td>Notificación de nueva propuesta</td><td>El cliente recibe notificación in-app cuando un especialista envía propuesta a su pedido.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W22</code></td><td>Notificación de propuesta aceptada</td><td>El especialista recibe notificación in-app cuando el cliente acepta su propuesta.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W23</code></td><td>Notificación de nuevo pedido</td><td>Los especialistas reciben notificación cuando se publica un pedido en su categoría de servicio.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RF-W24</code></td><td>Reseña al especialista</td><td>Al finalizar el trabajo, el cliente puede dejar reseña con calificación (1–5 estrellas) y comentario. Una sola reseña por pedido.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W25</code></td><td>Reseña al cliente</td><td>Al finalizar el trabajo, el especialista puede dejar reseña del cliente. Una sola reseña por pedido.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RF-W26</code></td><td>Reclamo</td><td>El cliente puede abrir un reclamo si hay incumplimiento. El administrador gestiona y resuelve los reclamos.</td><td>Cliente/Admin</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W09</code></td><td>Publicación de pedido</td><td>El cliente publica un pedido con rubro, tipo de trabajo, título, descripción, barrio y hasta 5 fotos. Las fotos se publican sin datos de ubicación.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W10</code></td><td>Rango de precio estimado</td><td>Al elegir rubro y tipo de trabajo, el sistema muestra un rango de precio calculado con ofertas reales de la plataforma.</td><td>Cliente</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W11</code></td><td>Mis pedidos y detalle</td><td>Listado de pedidos con su estado (abierto, en progreso, finalizado, cancelado) y detalle con propuestas recibidas, fotos y conversaciones.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W12</code></td><td>Editar pedido</td><td>Un pedido se puede editar solo si está abierto y no tiene propuestas pendientes.</td><td>Cliente</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W13</code></td><td>Cancelar pedido</td><td>El cliente cancela un pedido abierto o en progreso, indicando un motivo. Las propuestas afectadas y sus especialistas reciben el aviso.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W14</code></td><td>Cambio de rubro</td><td>El cliente pide cambiar el rubro de un pedido abierto; el administrador lo aprueba o lo rechaza.</td><td>Cliente</td><td><span class="b-hi lo">Baja</span></td></tr>
+<tr class="grp"><td colspan="5">Propuestas</td></tr>
+<tr><td><code>RF-W15</code></td><td>Feed de pedidos por oficio</td><td>El especialista ve los pedidos abiertos de sus oficios, filtrables por barrio. Sin oficios cargados, el feed le pide cargarlos.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W16</code></td><td>Envío de propuesta</td><td>El especialista envía precio y mensaje a un pedido de su oficio. Proponer fuera del propio oficio no está permitido. Una propuesta por especialista y pedido.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W17</code></td><td>Cupo del plan gratuito</td><td>El especialista con plan gratuito puede enviar 5 propuestas nuevas en cualquier ventana de 30 días; cada propuesta libera su lugar a los 30 días de enviada. Con plan Plus no hay límite.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W18</code></td><td>Editar, retirar y reactivar</td><td>Una propuesta pendiente se puede editar (cada edición crea una versión nueva con historial), retirar y luego reactivar. Una propuesta rechazada no se puede editar ni reactivar.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W19</code></td><td>Comparar y aceptar o rechazar</td><td>El cliente compara propuestas con precio, versión, reseñas y verificación de cada especialista. Al aceptar una, el pedido pasa a "En progreso", las demás se rechazan solas, cada especialista recibe su aviso y esos chats se cierran, todo en una sola operación.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W20</code></td><td>Cancelar trabajo (retiro del especialista)</td><td>El especialista puede retirarse de un trabajo aceptado. El pedido vuelve a quedar abierto y la propuesta queda como "El especialista se retiró", sin posibilidad de reactivarse.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W21</code></td><td>Finalizar trabajo</td><td>El cliente confirma que el trabajo terminó y reseña al especialista. El pedido pasa a "Finalizado".</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W22</code></td><td>Mis trabajos</td><td>El especialista ve sus propuestas y trabajos con su estado (pendiente, aceptada, rechazada, retirada, cancelada) y el desenlace de cada uno.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr class="grp"><td colspan="5">Comunicación, reseñas y reportes</td></tr>
+<tr><td><code>RF-W23</code></td><td>Chat en tiempo real</td><td>Una conversación por pedido y especialista, disponible antes de decidir. Mensajes al instante, indicador de escritura y contador de no leídos.</td><td>Ambos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W24</code></td><td>Notificaciones en tiempo real</td><td>Avisos sin recargar: propuesta nueva, actualizada, aceptada, rechazada, retirada o reactivada; mensaje nuevo; pedido cancelado, finalizado o dado de baja; reseña recibida; solicitudes y verificación revisadas; avisos del administrador.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W25</code></td><td>Reseñas en las dos direcciones</td><td>Cliente y especialista se reseñan (1 a 5 estrellas y comentario) solo si la propuesta llegó a ser aceptada; una reseña por trabajo y por dirección. Cada reseña muestra cómo terminó el trabajo: "Trabajo finalizado", "Cancelado por el cliente" o "El especialista se retiró".</td><td>Ambos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W26</code></td><td>Privacidad de la calificación del cliente</td><td>La calificación que recibe un cliente la ven solo los especialistas; la API nunca se la envía al cliente.</td><td>Sistema</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W27</code></td><td>Reportar una conversación</td><td>Cualquiera de las partes reporta una conversación con un motivo; el administrador recibe el aviso.</td><td>Ambos</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr class="grp"><td colspan="5">Plan Plus</td></tr>
+<tr><td><code>RF-W28</code></td><td>Pedir el plan Plus</td><td>El especialista pide pasar a Plus ($5.000 ARS por mes: propuestas ilimitadas). Hoy el pago se hace por transferencia y el administrador aprueba la solicitud. La integración con Mercado Pago es la próxima etapa.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W29</code></td><td>Cancelar y reanudar Plus</td><td>El especialista cancela la suscripción en cualquier momento y mantiene el plan hasta el fin del período; puede reanudarla antes de que venza. Al vencer, el plan vuelve a gratuito.</td><td>Especialista</td><td><span class="b-hi mi">Media</span></td></tr>
 <tr class="grp"><td colspan="5">Panel de administración</td></tr>
-<tr><td><code>RF-W27</code></td><td>Gestión de usuarios</td><td>El admin puede ver el listado completo de usuarios, ver detalles y bloquear cuentas por infracciones.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W28</code></td><td>Verificación de especialistas</td><td>El admin revisa las solicitudes de verificación y aprueba o rechaza con base en los documentos presentados.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W29</code></td><td>Gestión de reclamos</td><td>El admin ve los reclamos abiertos, puede investigar y marcarlos como resueltos con una resolución documentada.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-W30</code></td><td>Reportes básicos</td><td>Dashboard con métricas básicas: total de pedidos, usuarios registrados por tipo, propuestas aceptadas y reclamos pendientes.</td><td>Admin</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W30</code></td><td>Usuarios</td><td>Listado con búsqueda, ficha de cada usuario, cambio de plan, aviso directo y activación o desactivación de cuentas. Una cuenta desactivada pierde la sesión en vivo.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W31</code></td><td>Revisión de documentación</td><td>El administrador revisa los documentos de cada especialista y los aprueba o rechaza con motivo; al aprobar, el especialista obtiene el badge "Documentación verificada".</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W32</code></td><td>Solicitudes</td><td>Aprobación o rechazo de cambios de oficios, de rubro de un pedido y de plan.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W33</code></td><td>Reportes</td><td>Listado de conversaciones reportadas, con quién reportó, a quién, cuándo y el motivo; se marcan como revisadas.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-W34</code></td><td>Moderación de pedidos y fotos</td><td>El administrador da de baja pedidos y quita fotos, siempre con motivo; el cliente recibe el aviso.</td><td>Admin</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W35</code></td><td>Moderación de reseñas</td><td>Las reseñas no se editan ni se borran: el administrador decide, con motivo, si se muestran u ocultan, de forma reversible.</td><td>Admin</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RF-W36</code></td><td>Actividad (registro de auditoría)</td><td>Consulta de la actividad general, por usuario y por pedido. Se registran acciones, no contenidos: nunca mensajes, contraseñas ni texto libre.</td><td>Admin</td><td><span class="b-hi hi">Alta</span></td></tr>
 </tbody>
 </table>
 </div>
 
 <!-- ===== RF APK ===== -->
 <div id="rf-apk" class="section">
-<h2>Requisitos funcionales — aplicación Android (MVP)</h2>
-<p class="sub">El MVP para Android cubre las funcionalidades esenciales del flujo cliente-especialista. El panel de administración y la gestión de verificación están disponibles solo en la versión web.</p>
-<div class="note info">El MVP Android se valida en Android (no incluye iOS en esta etapa). La edición avanzada del perfil profesional del especialista queda disponible únicamente en web.</div>
+<h2>Requisitos funcionales — aplicación Android</h2>
+<p class="sub">La app Android es la misma aplicación web instalable (PWA) empaquetada como APK con Bubblewrap (Trusted Web Activity). Por eso tiene todas las funcionalidades de la web, para los tres roles, y cada mejora llega al celular sin publicar una versión nueva.</p>
+<div class="note info">Versión actual: <strong>APK v2.0</strong>, publicada en las releases del repositorio <code>michambaWebApp</code>. La web también se puede instalar desde el navegador como aplicación (PWA).</div>
 <table>
 <thead><tr><th>ID</th><th>Nombre</th><th>Descripción</th><th>Actor</th><th>Prioridad</th></tr></thead>
 <tbody>
-<tr class="grp"><td colspan="5">Autenticación y perfil</td></tr>
-<tr><td><code>RF-A01</code></td><td>Registro e inicio de sesión</td><td>El usuario puede registrarse y autenticarse desde la app con email y contraseña. Selección de rol al registrarse.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A02</code></td><td>Cierre de sesión</td><td>El usuario puede cerrar sesión desde la configuración de la app. El token se invalida en el servidor.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A03</code></td><td>Ver y editar perfil básico</td><td>El usuario puede ver y editar nombre y teléfono. La edición completa del perfil profesional se realiza en la web.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr class="grp"><td colspan="5">Pedidos</td></tr>
-<tr><td><code>RF-A04</code></td><td>Publicar pedido</td><td>El cliente puede publicar un pedido con categoría, descripción y costo aproximado desde la app.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A05</code></td><td>Ver pedidos propios</td><td>El cliente puede ver sus pedidos activos con estado actual y acceder al detalle de cada uno.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A06</code></td><td>Feed de pedidos disponibles</td><td>El especialista ve un feed de pedidos activos en su categoría, con opción de filtrar por barrio.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr class="grp"><td colspan="5">Propuestas</td></tr>
-<tr><td><code>RF-A07</code></td><td>Enviar propuesta</td><td>El especialista puede enviar una propuesta a un pedido disponible con precio y descripción desde la app.</td><td>Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A08</code></td><td>Ver propuestas recibidas</td><td>El cliente ve las propuestas recibidas con datos básicos del especialista (nombre, rating, precio propuesto).</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A09</code></td><td>Aceptar o rechazar propuesta</td><td>El cliente puede aceptar o rechazar propuestas desde la app. La aceptación habilita el chat automáticamente.</td><td>Cliente</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr class="grp"><td colspan="5">Comunicación y notificaciones</td></tr>
-<tr><td><code>RF-A10</code></td><td>Chat de texto</td><td>Cliente y especialista pueden intercambiar mensajes de texto en tiempo real una vez aceptada la propuesta.</td><td>Ambos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RF-A11</code></td><td>Notificaciones push</td><td>La app envía notificaciones push para: nuevas propuestas, aceptación de propuesta, nuevos mensajes en el chat y nuevos pedidos (para especialistas).</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr class="grp"><td colspan="5">Reseñas e historial</td></tr>
-<tr><td><code>RF-A12</code></td><td>Dejar reseña</td><td>Al finalizar el trabajo, el cliente puede dejar una reseña con calificación (1–5) y comentario desde la app.</td><td>Cliente</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RF-A13</code></td><td>Ver historial</td><td>El usuario puede ver un historial básico de sus pedidos y trabajos pasados desde la app.</td><td>Todos</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RF-A14</code></td><td>Configuración básica</td><td>El usuario puede configurar preferencias de notificaciones push y ver datos de su cuenta.</td><td>Todos</td><td><span class="b-hi lo">Baja</span></td></tr>
+<tr class="grp"><td colspan="5">Instalación y acceso</td></tr>
+<tr><td><code>RF-A01</code></td><td>Instalación de la APK</td><td>La APK se descarga desde el botón "Descargar app" de la web o desde las releases de GitHub y se instala en Android.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-A02</code></td><td>Misma cuenta en web y celular</td><td>El usuario inicia sesión con la misma cuenta y ve los mismos datos en la web y en la app.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-A03</code></td><td>Sesión persistente</td><td>La sesión se mantiene y el token se renueva solo, igual que en la web.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr class="grp"><td colspan="5">Funcionalidades</td></tr>
+<tr><td><code>RF-A04</code></td><td>Paridad con la web</td><td>Todos los requisitos RF-W01 a RF-W36 están disponibles en la app, incluido el panel de administración.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-A05</code></td><td>Fotos y documentos desde el celular</td><td>Las fotos de pedidos y de perfil y los documentos de verificación se suben desde la galería o la cámara del celular.</td><td>Cliente / Especialista</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-A06</code></td><td>Tiempo real en el celular</td><td>Chat, notificaciones, contador de no leídos, cupo y feed se actualizan sin recargar, igual que en la web.</td><td>Todos</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RF-A07</code></td><td>Interfaz adaptada a pantallas chicas</td><td>Navegación y pantallas pensadas para el uso con una mano en el celular.</td><td>Todos</td><td><span class="b-hi mi">Media</span></td></tr>
 </tbody>
 </table>
 </div>
@@ -143,84 +140,89 @@ code{font-family:ui-monospace,monospace;background:#f1f5f9;padding:2px 5px;borde
 <!-- ===== TEST CASES ===== -->
 <div id="test" class="section">
 <h2>Casos de prueba</h2>
-<p class="sub">Plan de pruebas funcionales, de integración y de seguridad. Estado inicial: Pendiente. Se actualiza durante la ejecución del ciclo de QA.</p>
+<p class="sub">Pruebas funcionales, de reglas de negocio y de seguridad. El backend tiene además más de 400 tests automáticos; cada tanda de desarrollo se verificó con Playwright contra producción y con pruebas manuales en el celular.</p>
+<div class="note info">Estado según las verificaciones realizadas durante las tandas de desarrollo (noviembre y diciembre de 2026).</div>
 <table>
 <thead><tr><th>ID</th><th>Módulo / caso</th><th>Precondición</th><th>Pasos</th><th>Resultado esperado</th><th>Estado</th></tr></thead>
 <tbody>
 <tr class="grp"><td colspan="6">Autenticación</td></tr>
-<tr><td><code>TC-01</code></td><td>Registro exitoso como cliente</td><td>No existe cuenta con el email a usar.</td><td>Completar formulario con datos válidos y rol "cliente". Enviar.</td><td>Cuenta creada. Redirección al dashboard de cliente.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-02</code></td><td>Registro exitoso como especialista</td><td>No existe cuenta con el email a usar.</td><td>Completar formulario con datos válidos y rol "especialista". Enviar.</td><td>Cuenta creada. Redirección al dashboard de especialista.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-03</code></td><td>Registro con email duplicado</td><td>Existe una cuenta con el email ingresado.</td><td>Intentar registrarse con el mismo email.</td><td>Error: "Este email ya está registrado". Formulario no se envía.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-04</code></td><td>Registro con campos vacíos</td><td>Ninguna.</td><td>Intentar registrarse sin completar nombre, email o contraseña.</td><td>Validación en campos requeridos. El formulario no se envía.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-05</code></td><td>Login exitoso</td><td>Usuario con cuenta activa.</td><td>Ingresar email y contraseña correctos. Confirmar.</td><td>Redirección al dashboard según el rol del usuario.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-06</code></td><td>Login con credenciales incorrectas</td><td>Usuario con cuenta activa.</td><td>Ingresar contraseña incorrecta.</td><td>Mensaje de error genérico sin revelar si el email existe.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-07</code></td><td>Cierre de sesión</td><td>Usuario con sesión activa.</td><td>Hacer clic en "Cerrar sesión".</td><td>Token invalidado. Redirección al landing. Rutas protegidas inaccesibles.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
+<tr><td><code>TC-01</code></td><td>Registro como cliente</td><td>No existe cuenta con el email.</td><td>Completar el formulario con rol "cliente". Enviar.</td><td>Cuenta creada e ingreso al panel de cliente.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-02</code></td><td>Registro como especialista</td><td>No existe cuenta con el email.</td><td>Completar el formulario con rol "especialista". Enviar.</td><td>Cuenta creada; el feed pide cargar los oficios.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-03</code></td><td>Registro con email duplicado o datos inválidos</td><td>Existe una cuenta con el email.</td><td>Registrarse con el mismo email o con campos vacíos.</td><td>El formulario y el servidor rechazan los datos con un mensaje claro.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-04</code></td><td>Login con contraseña incorrecta</td><td>Cuenta activa.</td><td>Ingresar una contraseña incorrecta.</td><td>Mensaje genérico, sin revelar si el email existe.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-05</code></td><td>Límite de intentos</td><td>Ninguna.</td><td>Ingresar 5 contraseñas incorrectas seguidas para el mismo email.</td><td>Aviso de espera y botón bloqueado 15 minutos para ese email en esa red; otras cuentas siguen entrando. El bloqueo queda en la auditoría.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-06</code></td><td>Renovación automática del token</td><td>Sesión abierta más de 15 minutos.</td><td>Seguir usando la app después del vencimiento del token de acceso.</td><td>La app renueva el token sola; el usuario no ve errores y el socket se reconecta.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
 <tr class="grp"><td colspan="6">Pedidos</td></tr>
-<tr><td><code>TC-08</code></td><td>Publicar pedido con datos completos</td><td>Usuario cliente con sesión activa.</td><td>Completar formulario con categoría, descripción y costo. Publicar.</td><td>Pedido aparece en el feed de especialistas y en el historial del cliente como "abierto".</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-09</code></td><td>Publicar pedido sin descripción</td><td>Usuario cliente con sesión activa.</td><td>Intentar publicar sin completar el campo de descripción.</td><td>Validación en el campo descripción. El formulario no se envía.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-10</code></td><td>Filtrar pedidos por categoría</td><td>Especialista logueado. Pedidos de distintas categorías existen en el sistema.</td><td>Seleccionar una categoría en el filtro del feed.</td><td>Solo se muestran pedidos de la categoría seleccionada.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-11</code></td><td>Filtrar pedidos por barrio</td><td>Especialista logueado. Pedidos de distintos barrios existen en el sistema.</td><td>Ingresar un barrio en el filtro de búsqueda.</td><td>Solo se muestran pedidos del barrio ingresado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-12</code></td><td>Cancelar pedido abierto</td><td>Cliente con pedido en estado "abierto".</td><td>Seleccionar el pedido y hacer clic en "Cancelar".</td><td>Pedido pasa a estado "cancelado". Desaparece del feed de especialistas.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr class="grp"><td colspan="6">Propuestas</td></tr>
-<tr><td><code>TC-13</code></td><td>Enviar propuesta válida</td><td>Especialista logueado. Existe pedido abierto en su categoría.</td><td>Completar precio y descripción de propuesta. Enviar.</td><td>Propuesta aparece en el pedido. Cliente recibe notificación.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-14</code></td><td>Propuesta duplicada al mismo pedido</td><td>El especialista ya envió una propuesta al mismo pedido.</td><td>Intentar enviar otra propuesta al mismo pedido.</td><td>El sistema rechaza la solicitud con mensaje de error apropiado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-15</code></td><td>Aceptar propuesta</td><td>Cliente con al menos una propuesta recibida.</td><td>Seleccionar propuesta y hacer clic en "Aceptar".</td><td>Pedido pasa a "en progreso". Chat habilitado. Especialista notificado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-16</code></td><td>Pedido cerrado a nuevas propuestas</td><td>Pedido con propuesta aceptada.</td><td>Intentar enviar propuesta al pedido desde otro especialista.</td><td>El sistema no permite enviar propuesta a un pedido "en progreso".</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-17</code></td><td>Rechazar propuesta</td><td>Cliente con al menos una propuesta recibida.</td><td>Seleccionar propuesta y hacer clic en "Rechazar".</td><td>Propuesta pasa a "rechazada". El pedido sigue abierto para otros especialistas.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr class="grp"><td colspan="6">Chat</td></tr>
-<tr><td><code>TC-18</code></td><td>Enviar mensaje de texto</td><td>Propuesta aceptada. Chat habilitado.</td><td>Ingresar texto en el campo de mensaje. Enviar.</td><td>Mensaje visible para ambas partes en tiempo real.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-19</code></td><td>Ver historial de mensajes</td><td>Chat con mensajes previos.</td><td>Abrir el chat de un pedido activo.</td><td>Se muestran todos los mensajes anteriores en orden cronológico.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-20</code></td><td>Acceso no autorizado al chat</td><td>Usuario ajeno al pedido con sesión activa.</td><td>Intentar acceder a la URL del chat de otro usuario.</td><td>El sistema devuelve 403. El chat no se muestra.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr class="grp"><td colspan="6">Reseñas y calificaciones</td></tr>
-<tr><td><code>TC-21</code></td><td>Dejar reseña tras trabajo finalizado</td><td>Pedido en estado "finalizado".</td><td>El cliente accede al pedido finalizado y envía reseña con calificación y comentario.</td><td>Reseña visible en el perfil del especialista. Rating promedio actualizado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-22</code></td><td>Reseña sobre pedido no finalizado</td><td>Pedido en estado "en progreso".</td><td>Intentar acceder a la opción de reseña en un pedido activo.</td><td>La opción de reseña no está disponible hasta que el pedido se marque como finalizado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-23</code></td><td>Reseña duplicada por el mismo usuario</td><td>El cliente ya dejó una reseña para ese pedido.</td><td>Intentar enviar una segunda reseña para el mismo pedido.</td><td>El sistema no permite más de una reseña por pedido por usuario.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
+<tr><td><code>TC-07</code></td><td>Publicar pedido con fotos</td><td>Cliente logueado.</td><td>Completar rubro, tipo de trabajo, descripción, barrio y fotos. Publicar.</td><td>Pedido "Abierto", visible en el feed de los especialistas de ese oficio; rango de precio estimado visible.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-08</code></td><td>Archivo con tipo falso</td><td>Cliente logueado.</td><td>Subir un archivo PNG renombrado como JPG.</td><td>El servidor valida el tipo real del archivo y lo rechaza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-09</code></td><td>Editar pedido con propuestas pendientes</td><td>Pedido abierto con una propuesta pendiente.</td><td>Intentar editar el pedido.</td><td>La edición no se permite.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-10</code></td><td>Cancelar pedido con motivo</td><td>Pedido abierto con propuestas.</td><td>Cancelar indicando el motivo.</td><td>Pedido "Cancelado"; los especialistas reciben el aviso y sale del feed.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-11</code></td><td>Feed por oficio y barrio</td><td>Especialista con oficios cargados.</td><td>Abrir el feed y filtrar por barrio.</td><td>Solo se ven pedidos abiertos de sus oficios y del barrio elegido.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr class="grp"><td colspan="6">Propuestas y cupo</td></tr>
+<tr><td><code>TC-12</code></td><td>Enviar propuesta válida</td><td>Pedido abierto del oficio del especialista.</td><td>Completar precio y mensaje. Enviar.</td><td>Propuesta visible para el cliente; aviso en tiempo real; el cupo se actualiza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-13</code></td><td>Proponer fuera del oficio</td><td>Pedido de un rubro que el especialista no tiene.</td><td>Enviar una propuesta llamando a la API directamente.</td><td>El servidor responde 403.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-14</code></td><td>Cupo del plan gratuito agotado</td><td>Especialista gratuito con 5 propuestas en los últimos 30 días.</td><td>Intentar enviar una sexta propuesta.</td><td>El servidor la rechaza y la pantalla indica que no quedan propuestas disponibles.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-15</code></td><td>Editar propuesta</td><td>Propuesta pendiente.</td><td>Cambiar el precio y guardar.</td><td>Se crea una versión nueva (v2) con historial; el cliente recibe el aviso.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-16</code></td><td>Aceptar propuesta</td><td>Pedido con varias propuestas pendientes.</td><td>El cliente acepta una.</td><td>Pedido "En progreso"; las demás quedan rechazadas, sus especialistas reciben el aviso y sus chats se cierran.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-17</code></td><td>Aceptaciones simultáneas</td><td>Pedido con dos propuestas.</td><td>Aceptar dos propuestas a la vez.</td><td>Gana una sola; la otra operación se rechaza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-18</code></td><td>Cancelar trabajo</td><td>Propuesta aceptada.</td><td>El especialista usa "Cancelar trabajo".</td><td>El pedido vuelve a "Abierto"; la propuesta queda como "El especialista se retiró" y no se puede reactivar.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr class="grp"><td colspan="6">Chat y notificaciones</td></tr>
+<tr><td><code>TC-19</code></td><td>Mensaje en tiempo real</td><td>Conversación abierta en dos dispositivos.</td><td>Enviar un mensaje.</td><td>Llega al instante al otro lado; se actualiza el contador de no leídos.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-20</code></td><td>Acceso a un chat ajeno</td><td>Usuario sin relación con la conversación.</td><td>Abrir la URL del chat de otro usuario.</td><td>El servidor responde 403 y el chat no se muestra.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-21</code></td><td>Notificaciones sin recargar</td><td>Dos usuarios con sesión abierta.</td><td>Generar una propuesta, una aceptación y un aviso del admin.</td><td>Cada notificación aparece al instante en la campana del destinatario.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr class="grp"><td colspan="6">Reseñas</td></tr>
+<tr><td><code>TC-22</code></td><td>Finalizar y reseñar</td><td>Pedido en progreso.</td><td>El cliente finaliza y reseña; el especialista reseña al cliente.</td><td>Pedido "Finalizado"; ambas reseñas con "Trabajo finalizado"; el promedio se actualiza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-23</code></td><td>Reseña sin propuesta aceptada o duplicada</td><td>Propuesta nunca aceptada, o reseña ya enviada.</td><td>Intentar reseñar.</td><td>El servidor lo rechaza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-24</code></td><td>Calificación del cliente</td><td>Cliente con reseñas recibidas.</td><td>El cliente consulta su perfil y la API.</td><td>Su calificación no aparece; los especialistas sí la ven.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr class="grp"><td colspan="6">Plan Plus</td></tr>
+<tr><td><code>TC-25</code></td><td>Pedir y aprobar Plus</td><td>Especialista gratuito.</td><td>Pedir el plan Plus; el admin aprueba la solicitud.</td><td>Plan "Plus" activo y propuestas ilimitadas.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-26</code></td><td>Cancelar Plus</td><td>Especialista con Plus activo.</td><td>Cancelar la suscripción.</td><td>Mantiene Plus hasta el fin del período; puede reanudar antes de que venza; al vencer vuelve a gratuito.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
 <tr class="grp"><td colspan="6">Panel de administración</td></tr>
-<tr><td><code>TC-24</code></td><td>Bloquear usuario</td><td>Admin logueado. Existe usuario activo.</td><td>Buscar usuario en el panel y hacer clic en "Bloquear".</td><td>Usuario bloqueado. No puede iniciar sesión. Sesión activa invalidada.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-25</code></td><td>Aprobar verificación de especialista</td><td>Especialista solicitó verificación con documentos adjuntos.</td><td>Admin revisa documentos y aprueba la verificación.</td><td>Perfil del especialista muestra sello de verificado. Especialista notificado.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-26</code></td><td>Resolver reclamo</td><td>Existe un reclamo en estado "abierto".</td><td>Admin revisa el reclamo, toma decisión y lo marca como resuelto.</td><td>Reclamo pasa a "resuelto". Ambas partes son notificadas.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-27</code></td><td>Ver reporte de actividad</td><td>Admin logueado. Datos existentes en el sistema.</td><td>Acceder a la sección de reportes del panel admin.</td><td>Se muestran métricas básicas: pedidos totales, usuarios activos, propuestas aceptadas.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
+<tr><td><code>TC-27</code></td><td>Aprobar documentación</td><td>Especialista con un documento subido.</td><td>El admin abre el documento y lo aprueba.</td><td>El enlace vence a los 10 minutos; el especialista obtiene el badge y recibe el aviso.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-28</code></td><td>Aprobar cambio de oficios</td><td>Solicitud de cambio pendiente.</td><td>El admin la aprueba.</td><td>Los oficios del especialista cambian y su feed se actualiza.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-29</code></td><td>Dar de baja un pedido y ocultar una reseña</td><td>Pedido abierto y reseña visible.</td><td>El admin da de baja el pedido y oculta la reseña, con motivo.</td><td>El cliente recibe el aviso; la reseña deja de mostrarse y se puede volver a mostrar.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-30</code></td><td>Desactivar una cuenta</td><td>Usuario con sesión abierta.</td><td>El admin desactiva la cuenta.</td><td>Se corta la sesión en vivo y no puede volver a entrar hasta que se reactive.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-31</code></td><td>Consultar la actividad</td><td>Acciones realizadas en la plataforma.</td><td>Abrir Actividad general, por usuario y por pedido.</td><td>Se ven las acciones con actor y fecha, sin mensajes ni datos sensibles.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
 <tr class="grp"><td colspan="6">Seguridad</td></tr>
-<tr><td><code>TC-28</code></td><td>Acceso a ruta protegida sin sesión</td><td>Usuario sin sesión activa.</td><td>Intentar acceder directamente a una URL protegida.</td><td>Redirección al login. API devuelve 401.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-29</code></td><td>Acceso a recurso de otro usuario</td><td>Dos usuarios con sesión activa.</td><td>Usuario A intenta acceder a pedidos o chats de Usuario B manipulando la URL.</td><td>Sistema devuelve 403. Datos de Usuario B no se exponen.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-30</code></td><td>Intento de XSS en campos de texto</td><td>Ninguna.</td><td>Ingresar <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> en descripción o comentario.</td><td>Contenido renderizado como texto plano. No se ejecuta JavaScript.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-31</code></td><td>Acceso al panel admin por no-admin</td><td>Usuario logueado como cliente o especialista.</td><td>Intentar acceder a rutas del panel de administración.</td><td>Sistema devuelve 403. Las rutas admin están protegidas por verificación de rol.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
-<tr><td><code>TC-32</code></td><td>Prueba multiplataforma web</td><td>Plataforma web desplegada.</td><td>Acceder desde Chrome, Firefox y Safari en desktop y mobile.</td><td>La interfaz se visualiza correctamente en todos los navegadores probados.</td><td><span class="b-hi pen">Pendiente</span></td></tr>
+<tr><td><code>TC-32</code></td><td>Ruta protegida sin sesión</td><td>Sin sesión.</td><td>Abrir una URL protegida o llamar a la API sin token.</td><td>Redirección al login; la API responde 401.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-33</code></td><td>Panel admin por un no-admin</td><td>Cliente o especialista logueado.</td><td>Llamar a rutas del panel de administración.</td><td>El servidor responde 403.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-34</code></td><td>Intento de XSS</td><td>Ninguna.</td><td>Ingresar <code>&lt;script&gt;alert(1)&lt;/script&gt;</code> en una descripción o un mensaje.</td><td>Se muestra como texto; no se ejecuta.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-35</code></td><td>Auditoría inmodificable</td><td>Registros de auditoría existentes.</td><td>Intentar modificar o borrar un registro.</td><td>Un trigger de la base lo impide.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
+<tr><td><code>TC-36</code></td><td>Web y Android</td><td>Producción desplegada.</td><td>Usar la app en navegadores de escritorio, en el celular y en la APK.</td><td>Funciona igual en todos.</td><td><span class="b-hi pass">Aprobado</span></td></tr>
 </tbody>
 </table>
 </div>
 
 <!-- ===== USE CASES ===== -->
 <div id="uc" class="section">
-<h2>Diagramas de casos de uso — corregidos y completados</h2>
-<p class="sub">Revisión integral de los diagramas originales del proyecto con correcciones y el diagrama faltante del administrador.</p>
-<div class="note warn"><strong>Correcciones aplicadas:</strong> (1) Los dos diagramas de cliente solapados (págs. 26 y 27) se unifican en uno solo. (2) Se agrega el diagrama de administrador, ausente en los originales. (3) El diagrama de "Pagos del Especialista" (pág. 30) queda eliminado: los pagos en línea están explícitamente fuera del alcance del MVP. (4) Se agrega "Ver historial de pedidos" al caso de uso de cliente (presente en el Mind Map pero omitido en los diagramas). (5) Se corrigen relaciones include/extend inconsistentes entre casos.</div>
+<h2>Diagramas de casos de uso</h2>
+<p class="sub">Casos de uso de la versión actual para los tres roles del sistema.</p>
 
-<div class="dbox"><div class="dlabel">Caso de uso — cliente (diagrama unificado y corregido)</div>
+<div class="dbox"><div class="dlabel">Caso de uso — cliente</div>
 <div class="mermaid">
 flowchart LR
     CLI(["Cliente"])
     subgraph SIS["Sistema Mi Chamba"]
         direction TB
-        UC1["Registrarse"]
-        UC2["Iniciar / cerrar sesión"]
-        UC3["Editar perfil"]
-        UC4["Publicar pedido"]
-        UC4a["Elegir categoría"]
-        UC5["Ver propuestas recibidas"]
-        UC5a["Ver perfil del especialista"]
-        UC6["Aceptar propuesta"]
-        UC7["Rechazar propuesta"]
-        UC8["Chatear con especialista"]
-        UC9["Dejar reseña al especialista"]
-        UC10["Ver historial de pedidos"]
-        UC11["Hacer reclamo"]
-        UC12["Ver notificaciones"]
-        UC4 -. include .-> UC4a
-        UC5 -. extend .-> UC5a
-        UC6 -. extend .-> UC8
+        UC1["Registrarse / iniciar sesión"]
+        UC2["Editar perfil y foto"]
+        UC3["Publicar pedido con fotos"]
+        UC3a["Ver rango de precio estimado"]
+        UC4["Editar o cancelar pedido"]
+        UC5["Pedir cambio de rubro"]
+        UC6["Comparar propuestas"]
+        UC6a["Ver perfil del especialista"]
+        UC7["Chatear con especialistas"]
+        UC8["Aceptar o rechazar propuesta"]
+        UC9["Finalizar trabajo"]
+        UC9a["Reseñar al especialista"]
+        UC10["Reportar conversación"]
+        UC11["Ver notificaciones"]
+        UC3 -. include .-> UC3a
+        UC6 -. extend .-> UC6a
+        UC9 -. include .-> UC9a
     end
-    CLI --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC9 & UC10 & UC11 & UC12
+    CLI --> UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9 & UC10 & UC11
 </div>
 </div>
 
@@ -230,49 +232,47 @@ flowchart LR
     ESP(["Especialista"])
     subgraph SIS2["Sistema Mi Chamba"]
         direction TB
-        E1["Registrarse"]
-        E2["Iniciar / cerrar sesión"]
-        E3["Editar perfil"]
-        E4["Gestionar perfil profesional"]
-        E5["Ver feed de pedidos"]
-        E5a["Filtrar por categoría / barrio / costo"]
-        E6["Ver detalle de pedido"]
-        E7["Enviar propuesta"]
-        E8["Chatear con cliente"]
-        E9["Dejar reseña al cliente"]
-        E10["Ver historial de trabajos"]
-        E11["Ver notificaciones"]
-        E12["Solicitar verificación de identidad"]
+        E1["Registrarse / iniciar sesión"]
+        E2["Cargar oficios, foto y descripción"]
+        E2a["Pedir cambio de oficios"]
+        E3["Subir documentación de verificación"]
+        E4["Ver feed de pedidos de sus oficios"]
+        E5["Enviar propuesta"]
+        E5a["Controlar cupo del plan"]
+        E6["Editar, retirar o reactivar propuesta"]
+        E7["Chatear con el cliente"]
+        E8["Cancelar trabajo aceptado"]
+        E9["Reseñar al cliente"]
+        E10["Pedir, cancelar o reanudar Plus"]
+        E11["Reportar conversación"]
+        E2 -. extend .-> E2a
         E5 -. include .-> E5a
-        E7 -. extend .-> E8
-        E4 -. extend .-> E12
     end
-    ESP --> E1 & E2 & E3 & E4 & E5 & E6 & E7 & E9 & E10 & E11
+    ESP --> E1 & E2 & E3 & E4 & E5 & E6 & E7 & E8 & E9 & E10 & E11
 </div>
 </div>
 
-<div class="dbox"><div class="dlabel">Caso de uso — administrador (diagrama nuevo, ausente en la entrega original)</div>
+<div class="dbox"><div class="dlabel">Caso de uso — administrador</div>
 <div class="mermaid">
 flowchart LR
     ADM(["Administrador"])
     subgraph SIS3["Panel de Administración — Mi Chamba"]
         direction TB
-        A1["Iniciar sesión"]
-        A2["Ver dashboard general"]
-        A3["Ver listado de usuarios"]
-        A4["Bloquear usuario"]
-        A5["Ver solicitudes de verificación"]
-        A6["Aprobar verificación"]
-        A7["Rechazar verificación"]
-        A8["Ver reclamos pendientes"]
-        A9["Resolver reclamo"]
-        A10["Ver reportes básicos"]
-        A3 -. extend .-> A4
-        A5 -. extend .-> A6
-        A5 -. extend .-> A7
-        A8 -. extend .-> A9
+        A1["Buscar usuarios y ver su ficha"]
+        A2["Activar o desactivar cuenta"]
+        A3["Cambiar plan"]
+        A4["Enviar aviso"]
+        A5["Revisar documentación"]
+        A6["Resolver solicitudes de oficios, rubro y plan"]
+        A7["Revisar reportes"]
+        A8["Dar de baja pedidos y quitar fotos"]
+        A9["Ocultar o mostrar reseñas"]
+        A10["Consultar la actividad"]
+        A1 -. extend .-> A2
+        A1 -. extend .-> A3
+        A1 -. extend .-> A4
     end
-    ADM --> A1 & A2 & A3 & A5 & A8 & A10
+    ADM --> A1 & A5 & A6 & A7 & A8 & A9 & A10
 </div>
 </div>
 </div>
@@ -280,135 +280,134 @@ flowchart LR
 <!-- ===== CLASS DIAGRAM ===== -->
 <div id="cls" class="section">
 <h2>Diagrama de clases</h2>
-<p class="sub">Modelado de las entidades principales del sistema con sus atributos, métodos y relaciones.</p>
+<p class="sub">Entidades del dominio con sus atributos principales y las operaciones que el backend expone sobre ellas.</p>
 <div class="dbox">
 <div class="mermaid">
 classDiagram
     class Usuario {
-        +int id
+        +String id
         +String nombre
         +String apellido
         +String email
         +String passwordHash
         +String telefono
         +String barrio
-        +String rol
-        +Boolean verificado
+        +Rol rol
         +Boolean activo
-        +DateTime createdAt
-        +login() Boolean
-        +logout() void
-        +editarPerfil() void
+        +String fotoUrl
+        +login()
+        +editarPerfil()
     }
-    class Cliente {
-        +publicarPedido() Pedido
-        +verPropuestas() List
-        +aceptarPropuesta(id) void
-        +rechazarPropuesta(id) void
-        +dejarResena(pedidoId) void
-        +hacerReclamo(pedidoId) void
-    }
-    class Especialista {
+    class PerfilEspecialista {
+        +String descripcion
         +Float ratingPromedio
         +Boolean docVerificado
-        +verFeedPedidos() List
-        +filtrarPedidos() List
-        +enviarPropuesta() Propuesta
-        +dejarResena(pedidoId) void
-        +solicitarVerificacion() void
-    }
-    class Administrador {
-        +gestionarUsuarios() void
-        +verificarEspecialista(id) void
-        +gestionarReclamos() void
-        +verReportes() Object
-    }
-    class Pedido {
-        +int id
-        +int clienteId
-        +int categoriaId
-        +String descripcion
-        +Float costoAproximado
-        +String barrio
-        +String estado
-        +DateTime createdAt
-        +DateTime updatedAt
-        +cambiarEstado(estado) void
-        +cancelar() void
-    }
-    class Propuesta {
-        +int id
-        +int pedidoId
-        +int especialistaId
-        +String descripcion
-        +Float precioOferta
-        +String estado
-        +DateTime createdAt
-        +aceptar() void
-        +rechazar() void
-    }
-    class Chat {
-        +int id
-        +int pedidoId
-        +DateTime createdAt
-        +enviarMensaje(texto) Mensaje
-        +obtenerMensajes() List
-    }
-    class Mensaje {
-        +int id
-        +int chatId
-        +int remitenteId
-        +String contenido
-        +Boolean leido
-        +DateTime createdAt
-        +marcarLeido() void
-    }
-    class Resena {
-        +int id
-        +int pedidoId
-        +int autorId
-        +int destinatarioId
-        +int calificacion
-        +String comentario
-        +DateTime createdAt
+        +Plan plan
+        +DateTime premiumHasta
+        +DateTime premiumCanceladoEn
+        +planEfectivo() Plan
+        +cupoDisponible() Int
     }
     class Categoria {
-        +int id
+        +String id
         +String nombre
-        +String descripcion
         +String icono
     }
+    class Pedido {
+        +String id
+        +String titulo
+        +String descripcion
+        +String tipoTrabajo
+        +String barrio
+        +EstadoPedido estado
+        +Rol canceladoPor
+        +String motivoCancelacion
+        +editar()
+        +cancelar(motivo)
+        +finalizar()
+    }
+    class Propuesta {
+        +String id
+        +Float precioOferta
+        +String descripcion
+        +EstadoPropuesta estado
+        +Int version
+        +DesenlaceTrabajo desenlace
+        +aceptar()
+        +rechazar()
+        +retirar()
+        +reactivar()
+    }
+    class PropuestaVersion {
+        +Int version
+        +Float precio
+        +String mensaje
+    }
+    class Chat {
+        +String id
+        +enviarMensaje(texto)
+    }
+    class Mensaje {
+        +String contenido
+        +Boolean leido
+    }
+    class Calificacion {
+        +DireccionCalificacion direccion
+        +DesenlaceTrabajo desenlace
+        +Int puntuacion
+        +String comentario
+        +DateTime ocultaEn
+        +ocultar(motivo)
+        +mostrar()
+    }
+    class Foto {
+        +String publicId
+        +EstadoFoto estado
+        +quitar(motivo)
+    }
+    class AdjuntoVerificacion {
+        +TipoAdjunto tipo
+        +EstadoVerificacion estado
+        +urlFirmada() String
+        +revisar(estado, motivo)
+    }
+    class SolicitudCambio {
+        +TipoSolicitud tipo
+        +EstadoSolicitud estado
+        +aprobar()
+        +rechazar(motivo)
+    }
     class Notificacion {
-        +int id
-        +int usuarioId
         +String tipo
         +String contenido
         +Boolean leido
-        +DateTime createdAt
-        +marcarLeida() void
     }
-    class Reclamo {
-        +int id
-        +int pedidoId
-        +int clienteId
-        +String descripcion
-        +String estado
+    class Reporte {
+        +String motivo
+        +Boolean revisado
+    }
+    class RegistroAuditoria {
+        +String accion
+        +String entidad
+        +Json metadata
         +DateTime createdAt
-        +resolver() void
     }
 
-    Usuario <|-- Cliente
-    Usuario <|-- Especialista
-    Usuario <|-- Administrador
-    Cliente "1" --> "0..*" Pedido : publica
-    Especialista "1" --> "0..*" Propuesta : envía
+    Usuario "1" --> "0..1" PerfilEspecialista : tiene
+    PerfilEspecialista "0..*" --> "1..*" Categoria : oficios
+    Usuario "1" --> "0..*" Pedido : publica
+    Pedido "0..*" --> "1" Categoria : rubro
+    Pedido "1" --> "0..5" Foto : fotos
     Pedido "1" --> "0..*" Propuesta : recibe
-    Pedido "1" --> "0..1" Chat : tiene
+    Usuario "1" --> "0..*" Propuesta : envía
+    Propuesta "1" --> "1..*" PropuestaVersion : historial
+    Pedido "1" --> "0..*" Chat : uno por especialista
     Chat "1" --> "0..*" Mensaje : contiene
-    Pedido "1" --> "0..*" Resena : origina
-    Pedido "0..*" --> "1" Categoria : pertenece
+    Chat "1" --> "0..*" Reporte : reportes
+    Propuesta "1" --> "0..2" Calificacion : una por dirección
+    Usuario "1" --> "0..*" AdjuntoVerificacion : documentos
+    Usuario "1" --> "0..*" SolicitudCambio : solicita
     Usuario "1" --> "0..*" Notificacion : recibe
-    Pedido "1" --> "0..*" Reclamo : puede tener
 </div>
 </div>
 </div>
@@ -416,30 +415,33 @@ classDiagram
 <!-- ===== SEQUENCE ===== -->
 <div id="seq" class="section">
 <h2>Diagramas de secuencia</h2>
-<p class="sub">Flujos principales del sistema: publicación de pedido, aceptación de propuesta y mensajería en tiempo real.</p>
+<p class="sub">Flujos principales: publicación de pedido, envío y aceptación de propuesta, y mensajería en tiempo real.</p>
 
 <div class="dbox"><div class="dlabel">Secuencia 1 — publicar pedido</div>
 <div class="mermaid">
 sequenceDiagram
     actor C as Cliente
-    participant W as Frontend
-    participant API as API Gateway
-    participant OS as Order Service
-    participant NS as Notif. Service
-    participant DB as Base de Datos
+    participant W as Frontend (PWA)
+    participant API as API NestJS
+    participant CL as Cloudinary
+    participant DB as PostgreSQL
+    participant WS as Socket.IO
 
-    C->>W: Completa formulario de pedido
-    W->>API: POST /api/pedidos
-    API->>API: Validar token JWT
-    API->>OS: crearPedido(data)
-    OS->>DB: INSERT INTO pedidos
-    DB-->>OS: pedido_id, estado: abierto
-    OS->>NS: notificarEspecialistas(pedido)
-    NS->>DB: INSERT INTO notificaciones
-    DB-->>NS: OK
-    OS-->>API: 201 pedido creado
-    API-->>W: Respuesta exitosa
-    W-->>C: Pedido publicado exitosamente
+    C->>W: Elige rubro y tipo de trabajo
+    W->>API: GET /orders/estimacion
+    API->>DB: Ofertas reales de ese tipo de trabajo
+    API-->>W: Rango de precio estimado
+    C->>W: Completa y publica
+    W->>API: POST /orders (JWT)
+    API->>API: Guarda de rol y validación (DTO)
+    API->>DB: Transacción: pedido + registro de auditoría
+    DB-->>API: Pedido ABIERTO
+    API-->>W: 201 pedido creado
+    W->>API: POST /orders/:id/fotos
+    API->>API: Valida el tipo real del archivo
+    API->>CL: Sube sin datos de ubicación
+    API->>DB: Guarda la foto
+    W-->>C: Tu pedido quedó publicado
 </div>
 </div>
 
@@ -448,70 +450,55 @@ sequenceDiagram
 sequenceDiagram
     actor E as Especialista
     actor C as Cliente
-    participant API as API Gateway
-    participant OS as Order Service
-    participant CS as Chat Service
-    participant NS as Notif. Service
-    participant DB as Base de Datos
+    participant API as API NestJS
+    participant DB as PostgreSQL
+    participant WS as Socket.IO
 
-    E->>API: POST /api/propuestas
-    API->>API: Validar token y rol
-    API->>OS: enviarPropuesta(data)
-    OS->>DB: INSERT INTO propuestas
-    DB-->>OS: propuesta_id
-    OS->>NS: notificarCliente(propuesta)
-    NS-->>C: Nueva propuesta recibida
-    OS-->>E: 201 Propuesta enviada
+    E->>API: POST /proposals
+    API->>DB: Verifica oficio, cupo del plan y estado del pedido
+    alt Fuera del oficio o sin cupo
+        API-->>E: Rechazo con el motivo
+    else Válida
+        API->>DB: Transacción: propuesta v1 + auditoría
+        API->>WS: Notificación PROPUESTA_NUEVA
+        WS-->>C: Nueva propuesta (sin recargar)
+        API-->>E: 201 propuesta enviada
+    end
 
-    C->>API: GET /api/pedidos/:id/propuestas
-    API->>DB: SELECT propuestas
-    DB-->>API: lista con perfiles
-    API-->>C: 200 Propuestas
-
-    C->>API: PUT /api/propuestas/:id/aceptar
-    API->>OS: aceptarPropuesta(id)
-    OS->>DB: UPDATE propuesta estado=aceptada
-    OS->>DB: UPDATE pedido estado=en_progreso
-    OS->>CS: crearChat(pedidoId)
-    CS->>DB: INSERT INTO chats
-    DB-->>CS: chat_id
-    OS->>NS: notificarEspecialista(aceptacion)
-    NS-->>E: Propuesta aceptada, chat habilitado
-    OS-->>C: 200 Chat disponible
+    C->>API: PATCH /proposals/:id/accept
+    API->>DB: Transacción con bloqueo del pedido
+    Note over API,DB: Escritura condicional: solo si el pedido sigue ABIERTO y la propuesta PENDIENTE
+    API->>DB: Propuesta ACEPTADA, pedido EN_PROGRESO
+    API->>DB: Las demás propuestas RECHAZADA
+    API->>DB: Registro de auditoría
+    API->>WS: Aviso al aceptado y a los rechazados, cierre de sus chats
+    WS-->>E: Propuesta aceptada
+    API-->>C: 200 trabajo en progreso
 </div>
 </div>
 
-<div class="dbox"><div class="dlabel">Secuencia 3 — mensajería por WebSocket</div>
+<div class="dbox"><div class="dlabel">Secuencia 3 — mensajería en tiempo real (Socket.IO)</div>
 <div class="mermaid">
 sequenceDiagram
     actor C as Cliente
     actor E as Especialista
-    participant WS as WebSocket Server
-    participant CS as Chat Service
-    participant DB as Base de Datos
+    participant WS as Gateway Socket.IO
+    participant DB as PostgreSQL
 
-    C->>WS: connect(token, chatId)
-    WS->>CS: validarAcceso(token, chatId)
-    CS->>DB: SELECT chat y participantes
-    DB-->>CS: OK
-    WS-->>C: Conexión establecida
+    C->>WS: connect(token JWT)
+    WS->>WS: Valida el token y une al usuario a su sala
+    C->>WS: join_chat(chatId)
+    WS->>DB: Verifica que sea parte del chat
+    E->>WS: connect(token JWT) y join_chat(chatId)
 
-    E->>WS: connect(token, chatId)
-    WS->>CS: validarAcceso(token, chatId)
-    WS-->>E: Conexión establecida
-
-    C->>WS: sendMessage(chatId, texto)
-    WS->>CS: guardarMensaje(data)
-    CS->>DB: INSERT INTO mensajes
-    DB-->>CS: mensaje_id, timestamp
-    WS-->>E: Nuevo mensaje (push)
-    WS-->>C: Mensaje confirmado
-
-    E->>WS: sendMessage(chatId, texto)
-    WS->>CS: guardarMensaje(data)
-    CS->>DB: INSERT INTO mensajes
-    WS-->>C: Nuevo mensaje (push)
-    WS-->>E: Mensaje confirmado
+    C->>WS: typing
+    WS-->>E: typing
+    C->>WS: send_message(chatId, texto)
+    WS->>DB: Guarda el mensaje
+    WS-->>E: new_message
+    WS-->>C: new_message (confirmación)
+    WS-->>E: Notificación MENSAJE_NUEVO y contador de no leídos
+    Note over C,WS: Si el token venció, el cliente lo renueva y reconecta solo
 </div>
 </div>
 </div>
@@ -519,218 +506,296 @@ sequenceDiagram
 <!-- ===== DER ===== -->
 <div id="der" class="section">
 <h2>Diagrama de entidad-relación (DER)</h2>
-<p class="sub">Modelo relacional de la base de datos de Mi Chamba. La relación muchos-a-muchos entre <code>perfil_especialista</code> y <code>categoria</code> se implementa con una tabla intermedia.</p>
+<p class="sub">Modelo relacional actual en PostgreSQL, gestionado con Prisma (20 migraciones versionadas). La relación muchos a muchos entre especialistas y oficios usa la tabla intermedia <code>especialistas_categorias</code>.</p>
 <div class="dbox">
 <div class="mermaid">
 erDiagram
-    USUARIO {
-        int id PK
-        varchar nombre
-        varchar apellido
-        varchar email
-        varchar password_hash
-        varchar telefono
-        varchar barrio
+    USUARIOS {
+        string id PK
+        string nombre
+        string apellido
+        string email UK
+        string password_hash
+        string telefono
+        string barrio
         enum rol
-        bool verificado
         bool activo
+        string foto_url
         timestamp created_at
     }
-    PERFIL_ESPECIALISTA {
-        int id PK
-        int usuario_id FK
-        text descripcion
-        text experiencia
-        decimal precio_base
-        decimal rating_promedio
+    PERFILES_ESPECIALISTAS {
+        string id PK
+        string usuario_id FK
+        string descripcion
+        float rating_promedio
         bool doc_verificado
+        enum plan
+        timestamp premium_desde
+        timestamp premium_cancelado_en
+        timestamp premium_hasta
     }
-    CATEGORIA {
-        int id PK
-        varchar nombre
-        varchar descripcion
-        varchar icono
+    CATEGORIAS {
+        string id PK
+        string nombre UK
+        string icono
     }
-    PEDIDO {
-        int id PK
-        int cliente_id FK
-        int categoria_id FK
-        text descripcion
-        decimal costo_aproximado
-        varchar barrio
+    ESPECIALISTAS_CATEGORIAS {
+        string especialista_id PK
+        string categoria_id PK
+    }
+    PEDIDOS {
+        string id PK
+        string cliente_id FK
+        string categoria_id FK
+        string titulo
+        string descripcion
+        string tipo_trabajo
+        string barrio
         enum estado
+        enum cancelado_por
+        string motivo_cancelacion
         timestamp created_at
-        timestamp updated_at
     }
-    PROPUESTA {
-        int id PK
-        int pedido_id FK
-        int especialista_id FK
-        text descripcion
-        decimal precio_oferta
+    FOTOS {
+        string id PK
+        string pedido_id FK
+        string subida_por_id FK
+        string public_id UK
         enum estado
+        string motivo_moderacion
+    }
+    PROPUESTAS {
+        string id PK
+        string pedido_id FK
+        string especialista_id FK
+        string descripcion
+        float precio_oferta
+        enum estado
+        int version
+        enum desenlace
         timestamp created_at
     }
-    CHAT {
-        int id PK
-        int pedido_id FK
-        timestamp created_at
+    PROPUESTAS_VERSIONES {
+        string id PK
+        string propuesta_id FK
+        int version
+        float precio
+        string mensaje
     }
-    MENSAJE {
-        int id PK
-        int chat_id FK
-        int remitente_id FK
-        text contenido
+    CHATS {
+        string id PK
+        string pedido_id FK
+        string cliente_id FK
+        string especialista_id FK
+    }
+    MENSAJES {
+        string id PK
+        string chat_id FK
+        string remitente_id FK
+        string contenido
         bool leido
         timestamp created_at
     }
-    RESENA {
-        int id PK
-        int pedido_id FK
-        int autor_id FK
-        int destinatario_id FK
-        int calificacion
-        text comentario
-        timestamp created_at
+    CALIFICACIONES {
+        string id PK
+        string pedido_id FK
+        string propuesta_id FK
+        string cliente_id FK
+        string especialista_id FK
+        enum direccion
+        enum desenlace
+        int puntuacion
+        string comentario
+        timestamp oculta_en
     }
-    NOTIFICACION {
-        int id PK
-        int usuario_id FK
-        varchar tipo
-        text contenido
+    NOTIFICACIONES {
+        string id PK
+        string usuario_id FK
+        string tipo
+        string contenido
         bool leido
-        timestamp created_at
+        string pedido_id
+        string chat_id
     }
-    RECLAMO {
-        int id PK
-        int pedido_id FK
-        int cliente_id FK
-        text descripcion
+    REPORTES {
+        string id PK
+        string chat_id FK
+        string usuario_id FK
+        string motivo
+        bool revisado
+    }
+    ADJUNTOS_VERIFICACION {
+        string id PK
+        string usuario_id FK
+        enum tipo
+        string public_id UK
         enum estado
+        string motivo_rechazo
+    }
+    SOLICITUDES_CAMBIO {
+        string id PK
+        enum tipo
+        string solicitante_id FK
+        string pedido_id FK
+        string categorias_propuestas
+        enum plan_propuesto
+        enum estado
+    }
+    REGISTROS_AUDITORIA {
+        string id PK
+        string actor_id
+        enum actor_rol
+        string accion
+        string entidad
+        string entidad_id
+        string pedido_id
+        json metadata
         timestamp created_at
     }
 
-    USUARIO ||--o| PERFIL_ESPECIALISTA : "tiene"
-    USUARIO ||--o{ PEDIDO : "publica"
-    USUARIO ||--o{ PROPUESTA : "envía"
-    USUARIO ||--o{ RESENA : "escribe"
-    USUARIO ||--o{ NOTIFICACION : "recibe"
-    USUARIO ||--o{ RECLAMO : "genera"
-    USUARIO ||--o{ MENSAJE : "envía"
-    PERFIL_ESPECIALISTA }o--o{ CATEGORIA : "ofrece servicios en"
-    PEDIDO ||--o{ PROPUESTA : "recibe"
-    PEDIDO ||--o| CHAT : "tiene"
-    PEDIDO ||--o{ RESENA : "origina"
-    PEDIDO ||--o{ RECLAMO : "tiene"
-    PEDIDO }o--|| CATEGORIA : "pertenece a"
-    CHAT ||--o{ MENSAJE : "contiene"
+    USUARIOS ||--o| PERFILES_ESPECIALISTAS : "tiene"
+    PERFILES_ESPECIALISTAS ||--o{ ESPECIALISTAS_CATEGORIAS : "ofrece"
+    CATEGORIAS ||--o{ ESPECIALISTAS_CATEGORIAS : "agrupa"
+    USUARIOS ||--o{ PEDIDOS : "publica"
+    CATEGORIAS ||--o{ PEDIDOS : "rubro de"
+    PEDIDOS ||--o{ FOTOS : "tiene"
+    PEDIDOS ||--o{ PROPUESTAS : "recibe"
+    USUARIOS ||--o{ PROPUESTAS : "envía"
+    PROPUESTAS ||--o{ PROPUESTAS_VERSIONES : "historial"
+    PEDIDOS ||--o{ CHATS : "uno por especialista"
+    CHATS ||--o{ MENSAJES : "contiene"
+    CHATS ||--o{ REPORTES : "reportado en"
+    PROPUESTAS ||--o{ CALIFICACIONES : "una por dirección"
+    USUARIOS ||--o{ NOTIFICACIONES : "recibe"
+    USUARIOS ||--o{ ADJUNTOS_VERIFICACION : "sube"
+    USUARIOS ||--o{ SOLICITUDES_CAMBIO : "solicita"
 </div>
 </div>
+<div class="note info">Restricciones destacadas: una calificación por propuesta y dirección (único <code>propuesta_id + direccion</code>); un chat por pedido y especialista (único <code>pedido_id + especialista_id</code>); una sola solicitud pendiente por tipo (índice único parcial). <code>registros_auditoria</code> es de solo escritura: un trigger impide modificar o borrar registros.</div>
 </div>
 
 <!-- ===== COMPONENTS ===== -->
 <div id="comp" class="section">
 <h2>Diagrama de componentes</h2>
-<p class="sub">Arquitectura de componentes del sistema Mi Chamba con separación en capas cliente, API Gateway, servicios backend y capa de datos.</p>
+<p class="sub">Componentes del sistema: clientes, frontend, módulos del backend NestJS (uno por dominio) y servicios de datos.</p>
 <div class="dbox">
 <div class="mermaid">
 graph TB
-    subgraph CL["Capa cliente"]
-        WEB["Web App\nReact / Next.js"]
-        APK["Android App MVP"]
+    subgraph CL["Clientes"]
+        direction LR
+        NAV["Navegador web<br/>PWA instalable"]
+        APK["App Android<br/>APK con Bubblewrap (TWA)"]
     end
 
-    GW["API Gateway\nREST + WebSocket"]
-
-    subgraph BE["Servicios backend"]
-        AUTH["Auth Service\nJWT + bcrypt"]
-        ORDERS["Order Service\nGestión de pedidos"]
-        PROP["Proposal Service\nGestión de propuestas"]
-        CHAT["Chat Service\nWebSocket"]
-        NOTIF["Notification Service\nPush + In-app"]
-        ADMIN["Admin Service\nPanel de control"]
-        FILES["File Service\nSubida de docs"]
+    subgraph FE["Frontend · React 19 + Vite en Vercel"]
+        direction LR
+        UI["Páginas y componentes"]
+        ST["Estado global (Zustand)<br/>sesión, chats, notificaciones"]
+        HTTP["Cliente HTTP<br/>token + refresh automático"]
+        SIO["Cliente Socket.IO"]
+        SW["Service Worker"]
     end
 
-    subgraph DATA["Capa de datos"]
-        DB[("PostgreSQL\nDatos principales")]
-        CACHE[("Redis\nSesiones y cache")]
-        FS["File Storage\nDocumentos"]
+    subgraph BE["Backend · NestJS en Railway"]
+        EP["Controladores REST<br/>guardas por rol · ValidationPipe"]
+        GW["Gateway Socket.IO<br/>una sala por usuario"]
+        subgraph DOM["Módulos de dominio"]
+            direction LR
+            M1["auth · users<br/>límite de intentos"]
+            M2["orders · fotos<br/>proposals (cupo, versiones)"]
+            M3["chat · notifications"]
+            M4["calificaciones · solicitudes<br/>verificaciones"]
+            M5["planes (Plus) · reports<br/>admin"]
+        end
+        AUD["auditoria<br/>registro en la misma transacción"]
     end
 
-    WEB -->|HTTPS| GW
-    APK -->|HTTPS| GW
-    GW --> AUTH
-    GW --> ORDERS
-    GW --> PROP
-    GW --> CHAT
-    GW --> NOTIF
-    GW --> ADMIN
-    GW --> FILES
-    AUTH --> DB
-    AUTH --> CACHE
-    ORDERS --> DB
-    PROP --> DB
-    CHAT --> DB
-    CHAT --> CACHE
-    NOTIF --> DB
-    ADMIN --> DB
-    FILES --> FS
+    subgraph DATA["Datos y archivos"]
+        direction LR
+        DB[("PostgreSQL<br/>Prisma ORM")]
+        CLD["Cloudinary<br/>fotos y documentos"]
+    end
+
+    NAV --> UI
+    APK --> UI
+    UI --- ST
+    SW -.-> UI
+    UI --> HTTP
+    UI --> SIO
+    HTTP -->|"REST · HTTPS + JWT"| EP
+    SIO -->|"WebSocket"| GW
+    EP --> DOM
+    GW --> M3
+    DOM --> AUD
+    DOM --> DB
+    AUD --> DB
+    DOM --> CLD
 </div>
 </div>
+<div class="note info">Cada módulo tiene su controlador (endpoints), servicio (lógica y transacciones), DTOs (validación) y tests. Las reglas reutilizables están aisladas: cupo, plan efectivo, estimación de precio y reputación.</div>
 </div>
 
 <!-- ===== GANTT ===== -->
 <div id="gantt" class="section">
 <h2>Diagrama de Gantt</h2>
-<p class="sub">Cronograma estimado del proyecto Mi Chamba en 14 semanas, desde la planificación inicial hasta la presentación final.</p>
-<div class="dbox" style="overflow-x:auto;min-height:300px">
+<p class="sub">Cronograma real del proyecto, desde la etapa de análisis hasta la defensa. Las fechas del desarrollo surgen del historial de los repositorios.</p>
+<div class="dbox" style="overflow-x:auto"><div class="dlabel">Vista general — 2025 a 2026</div>
 <div class="mermaid">
 gantt
-    title Cronograma Proyecto Mi Chamba — 14 semanas
+    title Cronograma general
     dateFormat YYYY-MM-DD
+    axisFormat %b %Y
+    section Análisis y diseño
+    Relevamiento, requisitos y diseño   :a1, 2025-04-03, 2025-07-15
+    section Desarrollo
+    MVP · backend y frontend web        :b1, 2026-05-11, 2026-06-22
+    APK v1.0                            :milestone, c1, 2026-10-25, 0d
+    Tandas de cierre                    :d1, 2026-11-14, 2026-12-16
+    section Entrega
+    Entrega y defensa                   :e1, 2026-12-17, 2026-12-21
+</div>
+</div>
 
-    section Planificación
-    Relevamiento y análisis          :a1, 2025-04-03, 7d
-    Buyer Persona y benchmarking     :a2, 2025-04-03, 7d
-    Definición de requerimientos     :a3, after a1, 7d
-    Análisis de viabilidad           :a4, after a1, 5d
+<div class="dbox" style="overflow-x:auto;min-height:300px"><div class="dlabel">Detalle — desarrollo y cierre 2026</div>
+<div class="mermaid">
+gantt
+    title Detalle del desarrollo
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
 
-    section Diseño
-    Arquitectura del sistema         :b1, 2025-04-17, 7d
-    Wireframes y prototipos UX/UI    :b2, 2025-04-17, 10d
-    Landing Page                     :b3, 2025-04-24, 5d
-    Estilo visual y design system    :b4, 2025-04-17, 5d
+    section MVP
+    Backend · auth, pedidos, propuestas      :b1, 2026-05-11, 2026-06-02
+    Chat, versiones y reportes              :b2, 2026-06-01, 2026-06-22
+    Frontend web del MVP                    :b3, 2026-05-11, 2026-06-22
+</div>
+</div>
 
-    section Backend
-    Setup proyecto y base de datos   :c1, 2025-04-30, 5d
-    Auth Service                     :c2, after c1, 5d
-    Order y Proposal Service         :c3, after c2, 7d
-    Chat Service WebSocket           :c4, after c3, 5d
-    Notification Service             :c5, after c3, 4d
-    Panel de administración          :c6, after c4, 7d
+<div class="dbox" style="overflow-x:auto;min-height:300px"><div class="dlabel">Detalle — tandas de cierre y entrega</div>
+<div class="mermaid">
+gantt
+    title Tandas de cierre (noviembre y diciembre de 2026)
+    dateFormat YYYY-MM-DD
+    axisFormat %d/%m
 
-    section Frontend Web
-    Módulo de autenticación          :d1, 2025-05-07, 5d
-    Módulo de pedidos                :d2, after d1, 7d
-    Módulo propuestas y chat         :d3, after d2, 7d
-    Reseñas, perfil y notificaciones :d4, after d3, 5d
+    section Tandas
+    B a E · Service Worker, refresh, tiempo real :d1, 2026-11-14, 2026-11-28
+    F · cupo del plan y reportes             :d2, 2026-11-28, 2d
+    G · perfil, oficios y verificación       :d3, 2026-12-01, 2d
+    H y H2 · feed por oficio y solicitudes   :d4, 2026-12-03, 1d
+    R · reseñas en dos direcciones           :d5, 2026-12-03, 3d
+    I · auditoría y cuentas                  :d6, 2026-12-05, 2d
+    P · pedidos y moderación                 :d7, 2026-12-05, 4d
+    Q · fotos, Plus y moderación de reseñas  :d8, 2026-12-09, 2d
+    M y S2 · no leídos, precio estimado      :d9, 2026-12-11, 3d
+    J · datos de demostración                :d10, 2026-12-13, 1d
+    K · baja del plan Plus                   :d11, 2026-12-14, 1d
+    V · diseño visual                        :d12, 2026-12-15, 1d
+    L · límite de intentos y APK v2          :d13, 2026-12-16, 1d
 
-    section App Android MVP
-    Setup Android                    :e1, 2025-05-21, 5d
-    Auth y pedidos APK               :e2, after e1, 7d
-    Propuestas, chat y notificaciones:e3, after e2, 7d
-
-    section QA y Pruebas
-    Pruebas funcionales              :f1, 2025-06-19, 7d
-    Pruebas de UX y usabilidad       :f2, after f1, 5d
-    Pruebas de seguridad             :f3, after f1, 5d
-    Corrección de errores            :f4, after f2, 5d
-
-    section Entrega Final
-    Documentación técnica completa   :g1, 2025-07-09, 5d
-    Preparación demo                 :g2, after g1, 3d
-    Presentación final               :g3, after g2, 1d
+    section Entrega
+    Grabación y edición del video           :e1, 2026-12-17, 2d
+    Entrega de la carpeta                   :milestone, e2, 2026-12-19, 0d
+    Defensa                                 :milestone, e3, 2026-12-21, 0d
 </div>
 </div>
 </div>
@@ -738,53 +803,53 @@ gantt
 <!-- ===== RNF ===== -->
 <div id="rnf" class="section">
 <h2>Requisitos no funcionales</h2>
-<p class="sub">Atributos de calidad del sistema Mi Chamba. Aplican tanto a la plataforma web como a la aplicación Android salvo indicación contraria.</p>
+<p class="sub">Atributos de calidad del sistema. Aplican a la web y a la app Android, que comparten el mismo código. La columna Estado indica si el criterio está cumplido en la versión actual o queda como objetivo.</p>
 
 <table>
-<thead><tr><th>ID</th><th>Categoría</th><th>Nombre</th><th>Descripción</th><th>Métrica / criterio de aceptación</th><th>Prioridad</th></tr></thead>
+<thead><tr><th>ID</th><th>Categoría</th><th>Nombre</th><th>Criterio</th><th>Estado</th><th>Prioridad</th></tr></thead>
 <tbody>
 
-<tr class="grp"><td colspan="6">Rendimiento</td></tr>
-<tr><td><code>RNF-01</code></td><td>Rendimiento</td><td>Tiempo de respuesta de la API</td><td>Las llamadas a la API REST deben responder en condiciones normales de carga.</td><td>P95 ≤ 500 ms para endpoints de lectura; ≤ 1000 ms para escritura.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-02</code></td><td>Rendimiento</td><td>Latencia del chat</td><td>Los mensajes enviados por WebSocket deben entregarse al destinatario con baja latencia.</td><td>Latencia extremo a extremo ≤ 300 ms en condiciones normales de red.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-03</code></td><td>Rendimiento</td><td>Carga de la página web</td><td>La plataforma web debe cargarse rápidamente en dispositivos de gama media con conexión móvil.</td><td>First Contentful Paint ≤ 2 s. Largest Contentful Paint ≤ 3 s.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-04</code></td><td>Rendimiento</td><td>Usuarios concurrentes</td><td>El sistema debe soportar un número razonable de usuarios activos simultáneamente en el MVP sin degradación notable.</td><td>Sin degradación medible con hasta 200 usuarios concurrentes.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-05</code></td><td>Rendimiento</td><td>Paginación de feeds</td><td>Los feeds de pedidos y listas extensas deben paginar resultados para no sobrecargar la red ni el cliente.</td><td>Máximo 20 ítems por página. Cursor-based pagination en la API.</td><td><span class="b-hi mi">Media</span></td></tr>
-
 <tr class="grp"><td colspan="6">Seguridad</td></tr>
-<tr><td><code>RNF-06</code></td><td>Seguridad</td><td>Cifrado de contraseñas</td><td>Las contraseñas de usuario no deben almacenarse en texto plano en ningún caso.</td><td>Hash con bcrypt, factor de costo mínimo 12. Sin almacenamiento de contraseña en claro.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-07</code></td><td>Seguridad</td><td>Transporte cifrado</td><td>Toda comunicación entre clientes y servidor debe realizarse sobre conexiones cifradas.</td><td>HTTPS obligatorio en todos los endpoints. HTTP redirige a HTTPS. WebSocket sobre WSS.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-08</code></td><td>Seguridad</td><td>Gestión de tokens JWT</td><td>Los tokens de acceso deben tener vida corta. Los refresh tokens deben rotarse al usarse.</td><td>Access token: expiración ≤ 15 min. Refresh token: expiración ≤ 7 días con rotación.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-09</code></td><td>Seguridad</td><td>Autorización por rol</td><td>Los endpoints de la API deben verificar el rol del usuario autenticado antes de ejecutar cualquier acción.</td><td>Guards de NestJS aplicados a todos los controladores. Tests de acceso cruzado entre roles.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-10</code></td><td>Seguridad</td><td>Protección contra XSS</td><td>El sistema debe sanitizar todas las entradas de usuario antes de almacenarlas o renderizarlas.</td><td>Salida de datos de usuario siempre escapada. Sin innerHTML con datos sin sanitizar.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-11</code></td><td>Seguridad</td><td>Protección contra inyección SQL</td><td>No deben construirse queries SQL concatenando strings de entrada del usuario.</td><td>Todas las consultas a la base de datos a través de Prisma (queries parametrizadas). Cero SQL crudo con interpolación de usuario.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-12</code></td><td>Seguridad</td><td>Rate limiting</td><td>Los endpoints de autenticación y publicación deben limitar la cantidad de solicitudes por IP para prevenir ataques de fuerza bruta y spam.</td><td>Máximo 10 intentos de login por IP por minuto. Máximo 20 publicaciones de pedido por usuario por hora.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-13</code></td><td>Seguridad</td><td>Validación de archivos subidos</td><td>Los documentos subidos para verificación deben validarse en tipo y tamaño antes de almacenarse.</td><td>Tipos permitidos: PDF, JPG, PNG. Tamaño máximo: 5 MB por archivo.</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-01</code></td><td>Seguridad</td><td>Contraseñas</td><td>Nunca se guardan en texto plano: se almacena un hash con bcrypt.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-02</code></td><td>Seguridad</td><td>Transporte cifrado</td><td>HTTPS en la web y en la API; WebSocket seguro.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-03</code></td><td>Seguridad</td><td>Tokens</td><td>Token de acceso de 15 minutos y token de refresco con renovación automática. El socket se autentica con el mismo token.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-04</code></td><td>Seguridad</td><td>Autorización por rol</td><td>Guardas de NestJS validan el rol en cada endpoint. Las reglas de negocio (cupo, oficio, estados, privacidad) se validan en el servidor aunque se llame a la API directamente.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-05</code></td><td>Seguridad</td><td>Límite de intentos de login</td><td>5 intentos fallidos en 15 minutos por email y red bloquean ese email 15 minutos (HTTP 429). La IP se toma de la que informa la plataforma, no del cliente.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-06</code></td><td>Seguridad</td><td>Validación de datos</td><td>Toda entrada pasa por DTOs con ValidationPipe en modo lista blanca: los campos no declarados se descartan.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-07</code></td><td>Seguridad</td><td>Inyección SQL y XSS</td><td>Consultas a través de Prisma (parametrizadas). React escapa el contenido de los usuarios al mostrarlo.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-08</code></td><td>Seguridad</td><td>Archivos</td><td>Se valida el tipo real del archivo, no solo la extensión. Fotos: JPG, PNG o WEBP. Documentos: además PDF. Hasta 5 MB por archivo.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
 
-<tr class="grp"><td colspan="6">Usabilidad</td></tr>
-<tr><td><code>RNF-14</code></td><td>Usabilidad</td><td>Diseño responsive web</td><td>La plataforma web debe funcionar correctamente en resoluciones de escritorio, tablet y móvil.</td><td>Sin scroll horizontal ni elementos superpuestos en viewports desde 375 px hasta 1920 px.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-15</code></td><td>Usabilidad</td><td>Compatibilidad de navegadores</td><td>La web debe funcionar correctamente en los navegadores de mayor uso.</td><td>Chrome, Firefox y Safari en sus dos últimas versiones principales. Edge en su última versión.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-16</code></td><td>Usabilidad</td><td>Mensajes de error comprensibles</td><td>Los mensajes de error del sistema deben ser claros para el usuario final, sin exponer detalles técnicos internos.</td><td>Ningún stack trace ni mensaje de base de datos visible en la interfaz de usuario.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-17</code></td><td>Usabilidad</td><td>Feedback de acciones</td><td>El sistema debe confirmar visualmente al usuario el resultado de cada acción relevante (publicar pedido, enviar propuesta, etc.).</td><td>Toda acción con efecto persistente muestra un mensaje de éxito o error en ≤ 1 s.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-18</code></td><td>Usabilidad</td><td>Accesibilidad básica</td><td>La interfaz web debe ser navegable con teclado y compatible con lectores de pantalla básicos.</td><td>Todos los formularios tienen labels asociados. Imágenes tienen texto alternativo. Contraste de color ≥ 4.5:1 (WCAG AA).</td><td><span class="b-hi lo">Baja</span></td></tr>
+<tr class="grp"><td colspan="6">Privacidad y trazabilidad</td></tr>
+<tr><td><code>RNF-09</code></td><td>Privacidad</td><td>Lo que no se manda, no se filtra</td><td>La API devuelve a cada usuario solo lo que le corresponde (por ejemplo, la calificación del cliente nunca se le envía al cliente).</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-10</code></td><td>Privacidad</td><td>Documentos privados</td><td>Sin URL pública: enlace firmado que vence a los 10 minutos, solo para el dueño y el administrador. El Service Worker no los guarda en caché.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-11</code></td><td>Privacidad</td><td>Fotos sin ubicación</td><td>Las fotos se publican sin datos EXIF ni GPS.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-12</code></td><td>Trazabilidad</td><td>Auditoría</td><td>Cada acción importante se registra en la misma transacción que la acción. Tabla de solo escritura protegida por un trigger. Se registran acciones, no contenidos.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-13</code></td><td>Privacidad</td><td>Desactivar en lugar de borrar</td><td>Las cuentas se desactivan de forma reversible para no romper el historial; la desactivación corta la sesión en vivo.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
 
-<tr class="grp"><td colspan="6">Disponibilidad y confiabilidad</td></tr>
-<tr><td><code>RNF-19</code></td><td>Disponibilidad</td><td>Uptime del servicio</td><td>El sistema debe estar disponible la mayor parte del tiempo en horario de uso típico.</td><td>Disponibilidad ≥ 99 % mensual. Mantenimientos programados fuera del horario pico (00:00–06:00 ART).</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-20</code></td><td>Disponibilidad</td><td>Manejo de errores del servidor</td><td>Ante fallos internos, el sistema debe responder con códigos HTTP apropiados sin exponer información sensible.</td><td>Errores 5xx retornan JSON con mensaje genérico. Logging interno del error completo.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-21</code></td><td>Disponibilidad</td><td>Backups de la base de datos</td><td>Los datos de usuarios, pedidos y transacciones deben respaldarse periódicamente.</td><td>Backup automático diario del PostgreSQL administrado. Retención mínima de 7 días.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-22</code></td><td>Confiabilidad</td><td>Consistencia de datos</td><td>Las operaciones críticas (aceptar propuesta, cambiar estado de pedido) deben ser atómicas para evitar estados inconsistentes.</td><td>Uso de transacciones de base de datos en operaciones que modifican múltiples tablas.</td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr class="grp"><td colspan="6">Confiabilidad</td></tr>
+<tr><td><code>RNF-14</code></td><td>Confiabilidad</td><td>Operaciones atómicas</td><td>Aceptar, rechazar a los demás y cerrar sus chats ocurre en una sola transacción.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-15</code></td><td>Confiabilidad</td><td>Concurrencia</td><td>Las transiciones críticas son escrituras condicionales con bloqueo del pedido: si dos personas aceptan a la vez, gana una sola. Próximo paso: concurrencia optimista (aceptar enviando la versión vista).</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-16</code></td><td>Confiabilidad</td><td>Errores comprensibles</td><td>Códigos HTTP claros y mensajes sin detalles técnicos internos.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-17</code></td><td>Confiabilidad</td><td>Respaldos</td><td>Backup manual antes de cada cambio grande y de cada limpieza de datos. Con un plan pago de Railway serían automáticos.</td><td><span class="b-hi mi">Parcial</span></td><td><span class="b-hi hi">Alta</span></td></tr>
 
-<tr class="grp"><td colspan="6">Escalabilidad y mantenibilidad</td></tr>
-<tr><td><code>RNF-23</code></td><td>Escalabilidad</td><td>Escalado horizontal del backend</td><td>El backend debe poder escalar agregando instancias sin cambios de arquitectura significativos.</td><td>El servidor NestJS no guarda estado en memoria entre requests. Sesiones en Redis (post-MVP).</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-24</code></td><td>Escalabilidad</td><td>Separación por módulos</td><td>La arquitectura del backend debe permitir modificar o reemplazar un módulo sin afectar a los demás.</td><td>Cada dominio (auth, pedidos, propuestas, chat, etc.) en su propio módulo NestJS con interfaces definidas.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-25</code></td><td>Mantenibilidad</td><td>Cobertura de tests</td><td>El código crítico del backend debe contar con tests automatizados para prevenir regresiones.</td><td>Cobertura mínima del 60 % en servicios de dominio. Tests de integración para los flujos principales.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-26</code></td><td>Mantenibilidad</td><td>Documentación de la API</td><td>La API REST debe estar documentada de forma que cualquier miembro del equipo pueda consumirla sin consultar el código fuente.</td><td>Swagger generado automáticamente con @nestjs/swagger. Disponible en /api/docs en entorno de desarrollo.</td><td><span class="b-hi mi">Media</span></td></tr>
-<tr><td><code>RNF-27</code></td><td>Mantenibilidad</td><td>Tipado estricto</td><td>El código TypeScript del proyecto debe ejecutarse sin errores de tipo en modo estricto.</td><td>strict: true en tsconfig. CI rechaza builds con errores de tipo.</td><td><span class="b-hi mi">Media</span></td></tr>
+<tr class="grp"><td colspan="6">Rendimiento y tiempo real</td></tr>
+<tr><td><code>RNF-18</code></td><td>Rendimiento</td><td>Tiempo real</td><td>Chat, notificaciones, cupo, feed y contadores se actualizan sin recargar. Al reconectar, lo que llegó mientras tanto se vuelve a pedir.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-19</code></td><td>Rendimiento</td><td>Consultas agregadas</td><td>Promedios y cantidades de reseñas se calculan agrupados en una sola consulta (sin el problema N+1). Índices en las consultas frecuentes.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-20</code></td><td>Rendimiento</td><td>Vencimiento del plan al leer</td><td>El vencimiento del plan Plus se calcula al consultar el plan efectivo: no depende de un proceso programado.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
 
-<tr class="grp"><td colspan="6">Privacidad y datos personales</td></tr>
-<tr><td><code>RNF-28</code></td><td>Privacidad</td><td>Datos mínimos requeridos</td><td>El sistema solo debe solicitar los datos personales estrictamente necesarios para el funcionamiento de la plataforma.</td><td>Sin campos opcionales marcados como obligatorios. Sin recolección de datos de ubicación en tiempo real.</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-29</code></td><td>Privacidad</td><td>Acceso a datos propios</td><td>Cada usuario solo puede acceder y modificar su propia información personal.</td><td>Ningún endpoint expone datos de un usuario a otro sin relación activa (pedido compartido).</td><td><span class="b-hi hi">Alta</span></td></tr>
-<tr><td><code>RNF-30</code></td><td>Privacidad</td><td>Eliminación de cuenta</td><td>El usuario debe poder solicitar la eliminación de su cuenta y datos personales.</td><td>Funcionalidad de baja de cuenta disponible. Datos personales anonimizados o eliminados en un plazo razonable.</td><td><span class="b-hi lo">Baja</span></td></tr>
+<tr class="grp"><td colspan="6">Usabilidad y compatibilidad</td></tr>
+<tr><td><code>RNF-21</code></td><td>Usabilidad</td><td>Diseño responsive</td><td>La misma interfaz funciona en escritorio, tablet y celular.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-22</code></td><td>Compatibilidad</td><td>Web y Android con un solo código</td><td>PWA instalable y APK (TWA) a partir de la misma aplicación.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi hi">Alta</span></td></tr>
+<tr><td><code>RNF-23</code></td><td>Usabilidad</td><td>Confirmación de acciones</td><td>Cada acción con efecto muestra su resultado en pantalla.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-24</code></td><td>Usabilidad</td><td>Accesibilidad</td><td>Formularios con etiquetas y contraste legible. Auditoría formal de accesibilidad (WCAG AA) pendiente.</td><td><span class="b-hi mi">Parcial</span></td><td><span class="b-hi lo">Baja</span></td></tr>
+
+<tr class="grp"><td colspan="6">Mantenibilidad y escalabilidad</td></tr>
+<tr><td><code>RNF-25</code></td><td>Mantenibilidad</td><td>Módulos por dominio</td><td>Un módulo NestJS por dominio, con controlador, servicio, DTOs y tests.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-26</code></td><td>Mantenibilidad</td><td>Tests</td><td>Más de 400 tests automáticos en el backend, más verificación con Playwright contra producción en cada tanda.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-27</code></td><td>Mantenibilidad</td><td>Migraciones</td><td>Migraciones versionadas en el repositorio, aditivas y revisadas antes de aplicarse.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-28</code></td><td>Mantenibilidad</td><td>TypeScript de punta a punta</td><td>Backend y frontend en TypeScript. Próximo paso: contrato tipado entre ambos (OpenAPI).</td><td><span class="b-hi mi">Parcial</span></td><td><span class="b-hi mi">Media</span></td></tr>
+<tr><td><code>RNF-29</code></td><td>Escalabilidad</td><td>Varias instancias del backend</td><td>Hoy corre una instancia. Para escalar a varias, el contador del límite de intentos y el reparto de eventos del socket pasan a Redis.</td><td><span class="b-hi pen">Objetivo</span></td><td><span class="b-hi lo">Baja</span></td></tr>
+<tr><td><code>RNF-30</code></td><td>Despliegue</td><td>Despliegue continuo</td><td>Un merge a la rama principal despliega automáticamente el frontend (Vercel) y el backend (Railway), por separado.</td><td><span class="b-hi pass">Cumplido</span></td><td><span class="b-hi mi">Media</span></td></tr>
 
 </tbody>
 </table>
@@ -793,7 +858,7 @@ gantt
 <!-- ===== ARQUITECTURA ===== -->
 <div id="arq" class="section">
 <h2>Diagrama de arquitectura</h2>
-<p class="sub">Vista del sistema Mi Chamba desde una perspectiva arquitectónica: actores, plataformas de acceso, capa de servicios y capa de datos. Se muestran los aspectos más importantes del diseño, dejando los detalles de implementación de lado.</p>
+<p class="sub">Vista del sistema desde una perspectiva arquitectónica: actores, plataformas de acceso, backend y datos. Principio rector: las reglas viven en el backend; la interfaz ayuda, el servidor decide.</p>
 
 <!-- VISTA LÓGICA -->
 <div class="dbox">
@@ -801,107 +866,101 @@ gantt
 <div style="overflow-x:auto">
 <div style="min-width:700px;padding:8px 0">
 
-<!-- ACTORES -->
 <div style="display:flex;gap:12px;margin-bottom:16px">
 
-  <!-- CLIENTE -->
   <div style="flex:1;background:#eff6ff;border:1.5px solid #93c5fd;border-radius:10px;padding:14px 16px">
     <div style="font-size:11px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Cliente</div>
     <div style="display:flex;gap:8px">
       <div style="flex:1;background:#fff;border:1px solid #bfdbfe;border-radius:7px;padding:10px 8px;text-align:center">
         <div style="font-size:22px;margin-bottom:4px">🖥</div>
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Web App</div>
-        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Publicar pedidos</div>
-        <div style="font-size:10.5px;color:#64748b">Ver propuestas</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Web (PWA)</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Publicar pedidos con fotos</div>
+        <div style="font-size:10.5px;color:#64748b">Comparar propuestas</div>
         <div style="font-size:10.5px;color:#64748b">Chat · Reseñas</div>
       </div>
       <div style="flex:1;background:#fff;border:1px solid #bfdbfe;border-radius:7px;padding:10px 8px;text-align:center">
         <div style="font-size:22px;margin-bottom:4px">📱</div>
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Mobile App</div>
-        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Publicar pedidos</div>
-        <div style="font-size:10.5px;color:#64748b">Propuestas · Chat</div>
-        <div style="font-size:10.5px;color:#64748b">Notificaciones push</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">App Android</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:3px">La misma app</div>
+        <div style="font-size:10.5px;color:#64748b">empaquetada (TWA)</div>
+        <div style="font-size:10.5px;color:#64748b">Tiempo real</div>
       </div>
     </div>
   </div>
 
-  <!-- ESPECIALISTA -->
   <div style="flex:1;background:#f0fdf4;border:1.5px solid #86efac;border-radius:10px;padding:14px 16px">
     <div style="font-size:11px;font-weight:700;color:#15803d;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Especialista</div>
     <div style="display:flex;gap:8px">
       <div style="flex:1;background:#fff;border:1px solid #bbf7d0;border-radius:7px;padding:10px 8px;text-align:center">
         <div style="font-size:22px;margin-bottom:4px">🖥</div>
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Web App</div>
-        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Perfil profesional</div>
-        <div style="font-size:10.5px;color:#64748b">Feed de pedidos</div>
-        <div style="font-size:10.5px;color:#64748b">Verificación de identidad</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Web (PWA)</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Oficios y verificación</div>
+        <div style="font-size:10.5px;color:#64748b">Feed por oficio</div>
+        <div style="font-size:10.5px;color:#64748b">Plan Plus</div>
       </div>
       <div style="flex:1;background:#fff;border:1px solid #bbf7d0;border-radius:7px;padding:10px 8px;text-align:center">
         <div style="font-size:22px;margin-bottom:4px">📱</div>
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Mobile App</div>
-        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Feed filtrado</div>
-        <div style="font-size:10.5px;color:#64748b">Enviar propuestas</div>
-        <div style="font-size:10.5px;color:#64748b">Notificaciones push</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">App Android</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:3px">Propuestas y cupo</div>
+        <div style="font-size:10.5px;color:#64748b">Documentos desde el celular</div>
+        <div style="font-size:10.5px;color:#64748b">Chat</div>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN -->
-  <div style="flex:0 0 160px;background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px">
+  <div style="flex:0 0 170px;background:#fef3c7;border:1.5px solid #fcd34d;border-radius:10px;padding:14px 16px">
     <div style="font-size:11px;font-weight:700;color:#b45309;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px">Administrador</div>
     <div style="background:#fff;border:1px solid #fde68a;border-radius:7px;padding:10px 8px;text-align:center">
       <div style="font-size:22px;margin-bottom:4px">🖥</div>
       <div style="font-size:11.5px;font-weight:600;color:#1e293b">Panel Admin</div>
-      <div style="font-size:10.5px;color:#64748b;margin-top:3px">Gestión de usuarios</div>
-      <div style="font-size:10.5px;color:#64748b">Verificaciones</div>
-      <div style="font-size:10.5px;color:#64748b">Reclamos · Reportes</div>
+      <div style="font-size:10.5px;color:#64748b;margin-top:3px">Usuarios · Documentación</div>
+      <div style="font-size:10.5px;color:#64748b">Solicitudes · Reportes</div>
+      <div style="font-size:10.5px;color:#64748b">Moderación · Actividad</div>
     </div>
   </div>
 
 </div>
 
-<!-- FLECHA -->
-<div style="text-align:center;color:#94a3b8;font-size:20px;margin:2px 0 2px;letter-spacing:2px">↓ &nbsp; REST / HTTPS &nbsp; · &nbsp; WebSocket (WSS) &nbsp; · &nbsp; Push Notifications ↓</div>
+<div style="text-align:center;color:#94a3b8;font-size:20px;margin:2px 0 2px;letter-spacing:2px">↓ &nbsp; REST / HTTPS con JWT &nbsp; · &nbsp; WebSocket (Socket.IO) ↓</div>
 
-<!-- API GATEWAY -->
 <div style="background:#e0f2f1;border:1.5px solid #0f766e;border-radius:10px;padding:12px 16px;margin:10px 0;text-align:center">
-  <div style="font-size:11px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">API Gateway · NestJS</div>
+  <div style="font-size:11px;font-weight:700;color:#0f766e;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">API · NestJS (un módulo por dominio)</div>
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Auth Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Order Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Proposal Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Chat Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Notification Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">Admin Service</span>
-    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">File Service</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">auth</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">users</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">orders</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">proposals</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">chat</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">notifications</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">calificaciones</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">solicitudes</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">verificaciones</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">fotos</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">planes</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">reports</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">admin</span>
+    <span style="background:#fff;border:1px solid #99f6e4;border-radius:5px;padding:4px 10px;font-size:11px;color:#1e293b">auditoria</span>
   </div>
 </div>
 
-<!-- FLECHA -->
-<div style="text-align:center;color:#94a3b8;font-size:20px;margin:2px 0 2px">↓ &nbsp; Prisma ORM &nbsp; · &nbsp; Queries parametrizadas ↓</div>
+<div style="text-align:center;color:#94a3b8;font-size:20px;margin:2px 0 2px">↓ &nbsp; Prisma ORM &nbsp; · &nbsp; transacciones &nbsp; · &nbsp; SDK de Cloudinary ↓</div>
 
-<!-- DATOS -->
 <div style="display:flex;gap:12px;margin-top:10px">
   <div style="flex:2;background:#f5f3ff;border:1.5px solid #a78bfa;border-radius:10px;padding:12px 14px;text-align:center">
-    <div style="font-size:11px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Base de datos principal</div>
+    <div style="font-size:11px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Base de datos</div>
     <div style="font-size:13px;font-weight:600;color:#1e293b">PostgreSQL</div>
-    <div style="font-size:11px;color:#64748b;margin-top:4px">Usuarios · Pedidos · Propuestas · Chats · Reseñas · Reclamos</div>
-  </div>
-  <div style="flex:1;background:#fff7ed;border:1.5px solid #fdba74;border-radius:10px;padding:12px 14px;text-align:center">
-    <div style="font-size:11px;font-weight:700;color:#c2410c;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Cache</div>
-    <div style="font-size:13px;font-weight:600;color:#1e293b">Redis</div>
-    <div style="font-size:11px;color:#64748b;margin-top:4px">Sesiones · WebSocket rooms</div>
+    <div style="font-size:11px;color:#64748b;margin-top:4px">Usuarios · Pedidos · Propuestas · Chats · Calificaciones · Solicitudes · Auditoría</div>
   </div>
   <div style="flex:1;background:#fdf4ff;border:1.5px solid #e879f9;border-radius:10px;padding:12px 14px;text-align:center">
-    <div style="font-size:11px;font-weight:700;color:#86198f;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Storage</div>
-    <div style="font-size:13px;font-weight:600;color:#1e293b">Cloudinary / S3</div>
-    <div style="font-size:11px;color:#64748b;margin-top:4px">Fotos de perfil · Documentos de verificación</div>
+    <div style="font-size:11px;font-weight:700;color:#86198f;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Archivos</div>
+    <div style="font-size:13px;font-weight:600;color:#1e293b">Cloudinary</div>
+    <div style="font-size:11px;color:#64748b;margin-top:4px">Fotos de perfil y de pedidos · Documentos privados con enlace firmado</div>
   </div>
 </div>
 
-</div><!-- min-width -->
-</div><!-- overflow -->
-</div><!-- dbox -->
+</div>
+</div>
+</div>
 
 <!-- VISTA DESPLIEGUE -->
 <div class="dbox">
@@ -911,26 +970,24 @@ gantt
 
 <div style="display:flex;gap:12px;align-items:stretch">
 
-  <!-- CLIENTE LADO -->
   <div style="flex:1;display:flex;flex-direction:column;gap:10px">
     <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Clientes</div>
 
     <div style="background:#eff6ff;border:1.5px solid #93c5fd;border-radius:9px;padding:12px 14px">
       <div style="font-size:12px;font-weight:700;color:#1d4ed8;margin-bottom:6px">🌐 Vercel</div>
-      <div style="font-size:11.5px;font-weight:600;color:#1e293b">Next.js + React</div>
-      <div style="font-size:11px;color:#64748b;margin-top:3px">SSR · TypeScript · Deploy automático desde GitHub</div>
-      <div style="margin-top:6px;font-size:10.5px;background:#dbeafe;border-radius:4px;padding:3px 7px;display:inline-block;color:#1d4ed8">titowanobacoa.github.io → vercel.app</div>
+      <div style="font-size:11.5px;font-weight:600;color:#1e293b">React 19 + Vite · PWA</div>
+      <div style="font-size:11px;color:#64748b;margin-top:3px">TypeScript · Zustand · Tailwind · Service Worker · deploy automático desde GitHub</div>
+      <div style="margin-top:6px;font-size:10.5px;background:#dbeafe;border-radius:4px;padding:3px 7px;display:inline-block;color:#1d4ed8">michamba-web-app.vercel.app</div>
     </div>
 
     <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:12px 14px">
-      <div style="font-size:12px;font-weight:700;color:#15803d;margin-bottom:6px">📱 Expo / EAS Build</div>
-      <div style="font-size:11.5px;font-weight:600;color:#1e293b">React Native + TypeScript</div>
-      <div style="font-size:11px;color:#64748b;margin-top:3px">Android MVP · Push via Expo Notifications (FCM)</div>
-      <div style="margin-top:6px;font-size:10.5px;background:#bbf7d0;border-radius:4px;padding:3px 7px;display:inline-block;color:#15803d">APK distribución directa (MVP)</div>
+      <div style="font-size:12px;font-weight:700;color:#15803d;margin-bottom:6px">📱 APK Android</div>
+      <div style="font-size:11.5px;font-weight:600;color:#1e293b">Bubblewrap · Trusted Web Activity</div>
+      <div style="font-size:11px;color:#64748b;margin-top:3px">Empaqueta la PWA publicada en Vercel: las mejoras llegan sin publicar otra APK</div>
+      <div style="margin-top:6px;font-size:10.5px;background:#bbf7d0;border-radius:4px;padding:3px 7px;display:inline-block;color:#15803d">APK v2.0 · releases de GitHub</div>
     </div>
   </div>
 
-  <!-- FLECHAS CENTRO -->
   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#94a3b8;font-size:12px;min-width:90px;text-align:center">
     <div style="font-size:18px">⟷</div>
     <div>HTTPS</div>
@@ -938,108 +995,117 @@ gantt
     <div>WSS</div>
   </div>
 
-  <!-- BACKEND -->
   <div style="flex:1.3;display:flex;flex-direction:column;gap:10px">
     <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Backend</div>
 
     <div style="background:#e0f2f1;border:1.5px solid #0f766e;border-radius:9px;padding:12px 14px;flex:1">
-      <div style="font-size:12px;font-weight:700;color:#0f766e;margin-bottom:6px">🚂 Railway</div>
+      <div style="font-size:12px;font-weight:700;color:#0f766e;margin-bottom:6px">🚂 Railway (US East)</div>
       <div style="font-size:11.5px;font-weight:600;color:#1e293b">NestJS · TypeScript</div>
-      <div style="font-size:11px;color:#64748b;margin-top:3px">REST API · WebSocket (Socket.IO) · JWT Auth</div>
-      <div style="font-size:11px;color:#64748b;margin-top:2px">Guards por rol · Rate limiting · Swagger</div>
+      <div style="font-size:11px;color:#64748b;margin-top:3px">API REST · Socket.IO · JWT con refresh</div>
+      <div style="font-size:11px;color:#64748b;margin-top:2px">Guardas por rol · ValidationPipe · límite de intentos de login</div>
       <div style="margin-top:8px;border-top:1px solid #99f6e4;padding-top:8px">
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">PostgreSQL (Railway managed)</div>
-        <div style="font-size:11px;color:#64748b;margin-top:2px">Prisma ORM · Backups diarios · 7 días retención</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">PostgreSQL (Railway)</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px">Prisma ORM · 20 migraciones · trigger de auditoría · backups manuales</div>
       </div>
       <div style="margin-top:8px;border-top:1px solid #99f6e4;padding-top:8px">
-        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Redis (post-MVP)</div>
-        <div style="font-size:11px;color:#64748b;margin-top:2px">Sesiones · Refresh tokens · WebSocket rooms</div>
+        <div style="font-size:11.5px;font-weight:600;color:#1e293b">Una instancia</div>
+        <div style="font-size:11px;color:#64748b;margin-top:2px">Para escalar a varias: Redis para el límite de intentos y los eventos del socket</div>
       </div>
     </div>
   </div>
 
-  <!-- FLECHAS DERECHA -->
   <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;color:#94a3b8;font-size:12px;min-width:70px;text-align:center">
     <div style="font-size:18px">⟶</div>
-    <div>HTTP</div>
+    <div>HTTPS</div>
   </div>
 
-  <!-- SERVICIOS EXTERNOS -->
   <div style="flex:1;display:flex;flex-direction:column;gap:10px">
     <div style="font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px">Servicios externos</div>
 
     <div style="background:#fdf4ff;border:1.5px solid #e879f9;border-radius:9px;padding:12px 14px">
-      <div style="font-size:12px;font-weight:700;color:#86198f;margin-bottom:4px">☁️ Cloudinary / S3</div>
-      <div style="font-size:11px;color:#64748b">Fotos de perfil y documentos de verificación</div>
+      <div style="font-size:12px;font-weight:700;color:#86198f;margin-bottom:4px">☁️ Cloudinary</div>
+      <div style="font-size:11px;color:#64748b">Fotos sin datos de ubicación y documentos privados con enlace firmado que vence a los 10 minutos</div>
+    </div>
+
+    <div style="background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:9px;padding:12px 14px">
+      <div style="font-size:12px;font-weight:700;color:#475569;margin-bottom:4px">🐙 GitHub</div>
+      <div style="font-size:11px;color:#64748b">Repositorios del frontend y del backend · rama y PR por tanda · releases de la APK</div>
     </div>
 
     <div style="background:#fff7ed;border:1.5px solid #fdba74;border-radius:9px;padding:12px 14px">
-      <div style="font-size:12px;font-weight:700;color:#c2410c;margin-bottom:4px">📧 Resend / SendGrid</div>
-      <div style="font-size:11px;color:#64748b">Email transaccional: bienvenida, verificación, alertas</div>
-    </div>
-
-    <div style="background:#f0fdf4;border:1.5px solid #86efac;border-radius:9px;padding:12px 14px">
-      <div style="font-size:12px;font-weight:700;color:#15803d;margin-bottom:4px">🔔 Expo Push / FCM</div>
-      <div style="font-size:11px;color:#64748b">Notificaciones push a dispositivos Android</div>
+      <div style="font-size:12px;font-weight:700;color:#c2410c;margin-bottom:4px">💳 Mercado Pago (próxima etapa)</div>
+      <div style="font-size:11px;color:#64748b">Cobro de la suscripción Plus. Hoy: transferencia y aprobación del administrador</div>
     </div>
   </div>
 
-</div><!-- flex row -->
-
-<!-- LEYENDA PROTOCOLOS -->
-<div style="margin-top:16px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;display:flex;gap:20px;flex-wrap:wrap">
-  <span style="font-size:11.5px;color:#475569"><strong>HTTPS</strong> — comunicación web y mobile con la API</span>
-  <span style="font-size:11.5px;color:#475569"><strong>WSS</strong> — WebSocket seguro para el chat en tiempo real</span>
-  <span style="font-size:11.5px;color:#475569"><strong>Prisma ORM</strong> — queries tipadas y parametrizadas contra PostgreSQL</span>
-  <span style="font-size:11.5px;color:#475569"><strong>JWT + Refresh tokens</strong> — autenticación stateless entre cliente y API</span>
 </div>
 
-</div><!-- min-width -->
-</div><!-- overflow -->
-</div><!-- dbox -->
+<div style="margin-top:16px;padding:10px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;display:flex;gap:20px;flex-wrap:wrap">
+  <span style="font-size:11.5px;color:#475569"><strong>HTTPS</strong> — web y app con la API</span>
+  <span style="font-size:11.5px;color:#475569"><strong>WSS</strong> — Socket.IO para chat y notificaciones, una sala por usuario</span>
+  <span style="font-size:11.5px;color:#475569"><strong>Prisma ORM</strong> — consultas tipadas y parametrizadas contra PostgreSQL</span>
+  <span style="font-size:11.5px;color:#475569"><strong>JWT + refresh</strong> — acceso de 15 minutos con renovación automática</span>
+</div>
+
+</div>
+</div>
+</div>
 
 </div><!-- /arq -->
 
 <!-- ===== MANUAL DE USUARIO ===== -->
 <div id="manual" class="section">
 <h2>Manual de Usuario</h2>
-<p class="sub">Guía de uso de Mi Chamba para los tres roles del sistema: Cliente, Especialista y Administrador.</p>
+<p class="sub">Guía de uso de Mi Chamba para los tres roles. Funciona igual en la web (<code>michamba-web-app.vercel.app</code>) y en la app Android.</p>
 
 <div class="dbox">
-<div class="dlabel">Cliente — publicar un pedido y gestionar propuestas</div>
+<div class="dlabel">Instalar la app Android</div>
 <ol style="margin-left:18px;line-height:1.9">
-<li><strong>Registro e inicio de sesión:</strong> creá una cuenta seleccionando el rol "Cliente", o iniciá sesión si ya tenés una cuenta.</li>
-<li><strong>Publicar un pedido:</strong> en "Mis Pedidos", hacé clic en "Nuevo Pedido" y completá categoría, descripción del problema, barrio y costo aproximado.</li>
-<li><strong>Ver propuestas recibidas:</strong> entrá al detalle del pedido para ver la lista de especialistas que ofertaron, con precio, mensaje y versión de cada propuesta.</li>
-<li><strong>Aceptar una propuesta:</strong> hacé clic en "Aceptar propuesta". El pedido pasa a estado "En progreso" y se habilita el chat con el especialista elegido.</li>
-<li><strong>Rechazar una propuesta:</strong> hacé clic en "Rechazar". El especialista es notificado del rechazo y la propuesta queda bloqueada para edición de su lado.</li>
-<li><strong>Chatear con un especialista:</strong> desde "Ir al Chat" podés coordinar detalles. El panel lateral muestra el estado y precio de la propuesta activa de esa conversación, con accesos directos para aceptar/rechazar/retirar según corresponda.</li>
-<li><strong>Reportar una conversación:</strong> si hay un problema con un especialista, usá el botón "Reportar conversación" dentro del chat, indicando el motivo. El administrador recibe una notificación con los datos del reporte.</li>
+<li>Desde la web, tocá <strong>"Descargar app"</strong>, o bajá <code>MiChamba-v2.apk</code> desde las releases del repositorio <code>michambaWebApp</code>.</li>
+<li>Abrí el archivo en el celular y permití la instalación desde esa fuente si Android lo pide.</li>
+<li>Iniciá sesión con tu cuenta: es la misma que en la web.</li>
 </ol>
 </div>
 
 <div class="dbox">
-<div class="dlabel">Especialista — ofertar y gestionar propuestas</div>
+<div class="dlabel">Cliente — publicar un pedido y elegir especialista</div>
 <ol style="margin-left:18px;line-height:1.9">
-<li><strong>Registro e inicio de sesión:</strong> creá una cuenta seleccionando el rol "Especialista".</li>
-<li><strong>Explorar pedidos:</strong> en el Feed se listan los pedidos abiertos publicados por clientes, con filtros por categoría y barrio.</li>
-<li><strong>Enviar una propuesta:</strong> seleccioná un pedido y enviá tu oferta indicando precio y un mensaje descriptivo del trabajo.</li>
-<li><strong>Seguimiento en "Mis Trabajos &gt; Mis Propuestas":</strong> ahí se listan todas tus propuestas activas e históricas con su estado (Pendiente, Aceptada, Rechazada, Retirada).</li>
-<li><strong>Editar una propuesta pendiente:</strong> mientras esté en estado "Pendiente" podés modificar precio y mensaje; queda un historial de versiones.</li>
-<li><strong>Retirar una propuesta:</strong> si ya no podés tomar el trabajo, retirala desde el chat o desde el detalle del pedido. El cliente ve la propuesta marcada como "Retirada" y deja de poder aceptarla.</li>
-<li><strong>Reactivar una propuesta retirada:</strong> podés volver a editarla; al guardar, vuelve automáticamente a estado "Pendiente" y el cliente puede evaluarla de nuevo. Una propuesta <strong>rechazada</strong> por el cliente, en cambio, no puede editarse ni reactivarse.</li>
-<li><strong>Chat y reportes:</strong> mismo funcionamiento que para el cliente — coordinación por chat y botón de reporte disponible ante cualquier inconveniente.</li>
+<li><strong>Registro e inicio de sesión:</strong> creá una cuenta con el rol "Cliente". Si te equivocás 5 veces seguidas con la contraseña, ese email queda en espera 15 minutos.</li>
+<li><strong>Publicar un pedido:</strong> elegí rubro y tipo de trabajo (vas a ver el <strong>rango de precio estimado</strong>), completá título, descripción y barrio, sumá hasta 5 fotos y tocá "Publicar Pedido".</li>
+<li><strong>Recibir propuestas:</strong> en "Mis Pedidos" entrá al detalle del pedido. Cada propuesta muestra precio, mensaje, versión, reseñas del especialista y si tiene la documentación verificada. Tocá el nombre para ver su perfil completo.</li>
+<li><strong>Conversar antes de decidir:</strong> abrí el chat con cada especialista. Los mensajes y avisos llegan al instante.</li>
+<li><strong>Aceptar o rechazar:</strong> al aceptar una propuesta, el pedido pasa a "En progreso" y las demás se rechazan solas. También podés rechazar propuestas una por una.</li>
+<li><strong>Editar o cancelar el pedido:</strong> se puede editar mientras esté abierto y sin propuestas pendientes. Para cancelar, indicá el motivo; los especialistas reciben el aviso.</li>
+<li><strong>Finalizar y reseñar:</strong> cuando el trabajo termina, finalizalo desde el pedido y dejá tu reseña (1 a 5 estrellas y comentario).</li>
+<li><strong>Reportar:</strong> si hay un problema, reportá la conversación desde el chat, indicando el motivo.</li>
+</ol>
+</div>
+
+<div class="dbox">
+<div class="dlabel">Especialista — perfil, propuestas y plan</div>
+<ol style="margin-left:18px;line-height:1.9">
+<li><strong>Completar el perfil:</strong> en el perfil cargá tus oficios, foto y descripción. Los oficios se cargan libremente la primera vez; para cambiarlos después, se envía una solicitud que aprueba el administrador.</li>
+<li><strong>Verificar la documentación:</strong> subí DNI, matrícula o certificados. Cuando el administrador los aprueba, tu perfil muestra el badge "Documentación verificada".</li>
+<li><strong>Feed de Pedidos:</strong> ves los pedidos abiertos de tus oficios y podés filtrarlos por barrio. Los que ya tienen una propuesta tuya dicen "Ya propusiste".</li>
+<li><strong>Enviar una propuesta:</strong> indicá precio y mensaje y tocá "Enviar Propuesta". Con el plan gratuito tenés 5 propuestas nuevas cada 30 días: cada una libera su lugar a los 30 días de enviada. La pantalla muestra cuántas te quedan.</li>
+<li><strong>Mis Trabajos:</strong> ahí ves tus propuestas y trabajos con su estado. Una propuesta pendiente se puede editar (queda el historial de versiones), retirar y reactivar. Una rechazada no se puede editar ni reactivar.</li>
+<li><strong>Cancelar trabajo:</strong> si no podés hacer un trabajo ya aceptado, usá el botón "Cancelar trabajo" del chat. El pedido vuelve a abrirse para otros especialistas.</li>
+<li><strong>Reseñar al cliente:</strong> cuando el trabajo termina, podés reseñar al cliente.</li>
+<li><strong>Plan Plus:</strong> con "Pedir el plan Plus" solicitás propuestas ilimitadas ($5.000 ARS por mes). Hoy el pago es por transferencia y el administrador activa el plan. Podés cancelarlo cuando quieras: lo mantenés hasta el fin del período y podés reanudarlo antes de que venza.</li>
 </ol>
 </div>
 
 <div class="dbox">
 <div class="dlabel">Administrador — gestión de la plataforma</div>
 <ol style="margin-left:18px;line-height:1.9">
-<li><strong>Inicio de sesión:</strong> con las credenciales de administrador provistas en la sección de Usuarios de este documento.</li>
-<li><strong>Listado de usuarios:</strong> el panel admin permite ver todos los clientes y especialistas registrados en la plataforma.</li>
-<li><strong>Notificación de reportes:</strong> cuando un cliente o especialista reporta una conversación, el sistema genera una notificación con quién reportó, a quién, cuándo y el motivo indicado.</li>
+<li><strong>Panel de Administración:</strong> entrá con la cuenta de administrador. La campana avisa cada solicitud, documento o reporte nuevo.</li>
+<li><strong>Usuarios:</strong> buscá por nombre o email y abrí la ficha de cada usuario: pedidos, reseñas, plan y actividad. Desde ahí podés cambiar el plan, enviar un aviso y activar o desactivar la cuenta (desactivar corta su sesión en el momento).</li>
+<li><strong>Documentación:</strong> con "Revisar documentación" abrís cada documento (el enlace vence a los 10 minutos) y lo aprobás o rechazás con motivo.</li>
+<li><strong>Solicitudes:</strong> aprobá o rechazá cambios de oficios, de rubro de un pedido y pedidos de plan Plus.</li>
+<li><strong>Reportes:</strong> revisá cada conversación reportada (quién reportó, a quién, cuándo y por qué) y marcala como revisada.</li>
+<li><strong>Pedidos y reseñas:</strong> podés dar de baja un pedido o quitar una foto, y ocultar o volver a mostrar una reseña, siempre con motivo. Las reseñas no se editan ni se borran.</li>
+<li><strong>Actividad:</strong> consultá el registro de auditoría general, por usuario o por pedido. Muestra acciones, nunca el contenido de los mensajes.</li>
 </ol>
-<div class="note info" style="margin-top:14px">El panel visual de monitoreo de reportes (para revisar y resolver cada reporte desde la interfaz admin) está en desarrollo — actualmente la notificación queda registrada en el sistema con todos los datos necesarios, pendiente de una vista dedicada para gestionarlos.</div>
 </div>
 
 </div><!-- /manual -->
@@ -1075,7 +1141,6 @@ mermaid.initialize({
     signalTextColor: '#1e293b',
     labelBoxBkgColor: '#f1f5f9',
     labelBoxBorderColor: '#cbd5e1',
-    labelTextColor: '#1e293b',
     loopTextColor: '#1e293b',
     noteBorderColor: '#0f766e',
     noteBkgColor: '#f0fdf4',
@@ -1083,8 +1148,8 @@ mermaid.initialize({
     activationBorderColor: '#0f766e',
     activationBkgColor: '#ccfbf1',
     sequenceNumberColor: '#ffffff',
-    sectionBkgColor: '#e0f2f1',
-    altSectionBkgColor: '#f8fafc',
+    sectionBkgColor: '#dbeafe',
+    altSectionBkgColor: '#f0fdf4',
     sectionBkgColor2: '#ccfbf1',
     taskBorderColor: '#0f766e',
     taskBkgColor: '#0f766e',
@@ -1100,8 +1165,6 @@ mermaid.initialize({
     critBorderColor: '#dc2626',
     critBkgColor: '#fee2e2',
     todayLineColor: '#dc2626',
-    sectionBkgColor: '#dbeafe',
-    altSectionBkgColor: '#f0fdf4',
     fontFamily: 'system-ui, -apple-system, sans-serif',
     fontSize: '13px',
     attributeBackgroundColorEven: '#f8fafc',
@@ -1116,7 +1179,7 @@ mermaid.initialize({
     fillType6: '#fff7ed',
     fillType7: '#f8fafc',
   },
-  gantt: { barHeight: 20, fontSize: 12, barGap: 4, topPadding: 55, leftPadding: 120 },
+  gantt: { barHeight: 20, fontSize: 12, barGap: 4, topPadding: 55, leftPadding: 260 },
   flowchart: { curve: 'basis', useMaxWidth: true },
   sequence: { useMaxWidth: true, messageFont: 'system-ui', noteFontSize: 13, actorFontSize: 13 },
   er: { useMaxWidth: true, fontSize: 13 }
