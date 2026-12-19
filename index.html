@@ -738,64 +738,54 @@ graph TB
 <!-- ===== GANTT ===== -->
 <div id="gantt" class="section">
 <h2>Diagrama de Gantt</h2>
-<p class="sub">Cronograma real del proyecto, desde la etapa de análisis hasta la defensa. Las fechas del desarrollo surgen del historial de los repositorios.</p>
-<div class="dbox" style="overflow-x:auto"><div class="dlabel">Vista general — 2025 a 2026</div>
+<p class="sub">Cronograma estimado del proyecto Mi Chamba en 14 semanas, desde la planificación inicial hasta la presentación final.</p>
+<div class="dbox" style="overflow-x:auto;min-height:300px">
 <div class="mermaid">
 gantt
-    title Cronograma general
+    title Cronograma Proyecto Mi Chamba — 14 semanas
     dateFormat YYYY-MM-DD
-    axisFormat %b %Y
-    section Análisis y diseño
-    Relevamiento, requisitos y diseño   :a1, 2025-04-03, 2025-07-15
-    section Desarrollo
-    MVP · backend y frontend web        :b1, 2026-05-11, 2026-06-22
-    APK v1.0                            :milestone, c1, 2026-10-25, 0d
-    Tandas de cierre                    :d1, 2026-11-14, 2026-12-16
-    section Entrega
-    Entrega y defensa                   :e1, 2026-12-17, 2026-12-21
-</div>
-</div>
 
-<div class="dbox" style="overflow-x:auto;min-height:300px"><div class="dlabel">Detalle — desarrollo y cierre 2026</div>
-<div class="mermaid">
-gantt
-    title Detalle del desarrollo
-    dateFormat YYYY-MM-DD
-    axisFormat %d/%m
+    section Planificación
+    Relevamiento y análisis          :a1, 2026-04-03, 7d
+    Buyer Persona y benchmarking     :a2, 2026-04-03, 7d
+    Definición de requerimientos     :a3, after a1, 7d
+    Análisis de viabilidad           :a4, after a1, 5d
 
-    section MVP
-    Backend · auth, pedidos, propuestas      :b1, 2026-05-11, 2026-06-02
-    Chat, versiones y reportes              :b2, 2026-06-01, 2026-06-22
-    Frontend web del MVP                    :b3, 2026-05-11, 2026-06-22
-</div>
-</div>
+    section Diseño
+    Arquitectura del sistema         :b1, 2026-04-17, 7d
+    Wireframes y prototipos UX/UI    :b2, 2026-04-17, 10d
+    Landing Page                     :b3, 2026-04-24, 5d
+    Estilo visual y design system    :b4, 2026-04-17, 5d
 
-<div class="dbox" style="overflow-x:auto;min-height:300px"><div class="dlabel">Detalle — tandas de cierre y entrega</div>
-<div class="mermaid">
-gantt
-    title Tandas de cierre (noviembre y diciembre de 2026)
-    dateFormat YYYY-MM-DD
-    axisFormat %d/%m
+    section Backend
+    Setup proyecto y base de datos   :c1, 2026-04-30, 5d
+    Auth Service                     :c2, after c1, 5d
+    Order y Proposal Service         :c3, after c2, 7d
+    Chat Service WebSocket           :c4, after c3, 5d
+    Notification Service             :c5, after c3, 4d
+    Panel de administración          :c6, after c4, 7d
 
-    section Tandas
-    B a E · Service Worker, refresh, tiempo real :d1, 2026-11-14, 2026-11-28
-    F · cupo del plan y reportes             :d2, 2026-11-28, 2d
-    G · perfil, oficios y verificación       :d3, 2026-12-01, 2d
-    H y H2 · feed por oficio y solicitudes   :d4, 2026-12-03, 1d
-    R · reseñas en dos direcciones           :d5, 2026-12-03, 3d
-    I · auditoría y cuentas                  :d6, 2026-12-05, 2d
-    P · pedidos y moderación                 :d7, 2026-12-05, 4d
-    Q · fotos, Plus y moderación de reseñas  :d8, 2026-12-09, 2d
-    M y S2 · no leídos, precio estimado      :d9, 2026-12-11, 3d
-    J · datos de demostración                :d10, 2026-12-13, 1d
-    K · baja del plan Plus                   :d11, 2026-12-14, 1d
-    V · diseño visual                        :d12, 2026-12-15, 1d
-    L · límite de intentos y APK v2          :d13, 2026-12-16, 1d
+    section Frontend Web
+    Módulo de autenticación          :d1, 2026-05-07, 5d
+    Módulo de pedidos                :d2, after d1, 7d
+    Módulo propuestas y chat         :d3, after d2, 7d
+    Reseñas, perfil y notificaciones :d4, after d3, 5d
 
-    section Entrega
-    Grabación y edición del video           :e1, 2026-12-17, 2d
-    Entrega de la carpeta                   :milestone, e2, 2026-12-19, 0d
-    Defensa                                 :milestone, e3, 2026-12-21, 0d
+    section App Android MVP
+    Setup Android                    :e1, 2026-05-21, 5d
+    Auth y pedidos APK               :e2, after e1, 7d
+    Propuestas, chat y notificaciones:e3, after e2, 7d
+
+    section QA y Pruebas
+    Pruebas funcionales              :f1, 2026-06-19, 7d
+    Pruebas de UX y usabilidad       :f2, after f1, 5d
+    Pruebas de seguridad             :f3, after f1, 5d
+    Corrección de errores            :f4, after f2, 5d
+
+    section Entrega Final
+    Documentación técnica completa   :g1, 2026-07-09, 5d
+    Preparación demo                 :g2, after g1, 3d
+    Presentación final               :g3, after g2, 1d
 </div>
 </div>
 </div>
@@ -1179,7 +1169,7 @@ mermaid.initialize({
     fillType6: '#fff7ed',
     fillType7: '#f8fafc',
   },
-  gantt: { barHeight: 20, fontSize: 12, barGap: 4, topPadding: 55, leftPadding: 260 },
+  gantt: { barHeight: 20, fontSize: 12, barGap: 4, topPadding: 55, leftPadding: 120 },
   flowchart: { curve: 'basis', useMaxWidth: true },
   sequence: { useMaxWidth: true, messageFont: 'system-ui', noteFontSize: 13, actorFontSize: 13 },
   er: { useMaxWidth: true, fontSize: 13 }
